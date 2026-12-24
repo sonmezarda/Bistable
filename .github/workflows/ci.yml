@@ -9,9 +9,14 @@ on:
 
 jobs:
   build-and-test:
-    name: Build & test (Linux)
+    name: Build & test (Linux, Verilator ${{ matrix.verilator }})
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # The distribution package exercises the XML path, the newer release the JSON path.
+        verilator: [distro, '5.054']
 
     steps:
       - name: Checkout
@@ -27,7 +32,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Verilator
+      - name: Install Verilator ${{ matrix.verilator }}
+        if: matrix.verilator != 'distro'
+        run: |
+          curl -sfL -o "$RUNNER_TEMP/micromamba" \
+            https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-0/micromamba-linux-64
+          chmod +x "$RUNNER_TEMP/micromamba"
+          "$RUNNER_TEMP/micromamba" create -y -q -r "$RUNNER_TEMP/mamba" -p "$RUNNER_TEMP/verilator" \
+            -c conda-forge --override-channels "verilator=${{ matrix.verilator }}"
+          echo "$RUNNER_TEMP/verilator/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/verilator/bin/verilator" --version
+
+      - name: Install Verilator (distribution package)
+        if: matrix.verilator == 'distro'
         run: |
           sudo apt-get update
           sudo apt-get install -y verilator
@@ -68,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-${{ matrix.verilator }}
           path: |
             **/TestResults/**/*.trx
             **/TestResults/**/coverage.cobertura.xml
