@@ -3,6 +3,7 @@ using Bistable.App.ViewModels;
 using Bistable.Core.Design;
 using Bistable.Core.Design.Ast;
 using Bistable.Core.Design.Schematic;
+using Bistable.Core.Projects;
 using Bistable.Verilator;
 
 namespace Bistable.Regression;
@@ -10,11 +11,10 @@ namespace Bistable.Regression;
 public sealed class AlwaysCombSchematicIntegrityRegressionTests
 {
     [Fact]
-    public void RiscvSingleCycle_AluZero_HasConsumerEdgeIntoProjectedBranchMux()
+    public async Task RiscvSingleCycle_AluZero_HasConsumerEdgeIntoProjectedBranchMux()
     {
-        string xmlPath = ResolveRepoFile(
-            "samples/riscv_single_cycle/.bistable/metadata/riscv_single_cycle_top.xml");
-        DesignAst design = new VerilatorXmlAstReader().Read(xmlPath);
+        DesignAst design = await ElaborateSampleAsync(
+            "samples/riscv_single_cycle/riscv_single_cycle.bistable.json");
         ModuleAst top = design.TopModule!;
         ElaboratedDesign flattened = LegacyDesignFlattener.Flatten(design, top.Name);
         SchematicPrimitiveList primitives = SchematicDecoder.Decode(top);
@@ -90,6 +90,23 @@ public sealed class AlwaysCombSchematicIntegrityRegressionTests
                 descendantSignalCount: 0,
                 connections);
         }).ToList();
+    }
+
+    private static async Task<DesignAst> ElaborateSampleAsync(string projectFile)
+    {
+        string projectPath = ResolveRepoFile(projectFile);
+        ProjectConfiguration configuration = await ProjectConfiguration.LoadAsync(projectPath, CancellationToken.None);
+        string xmlPath = Path.Combine(Path.GetTempPath(), $"bistable-regression-{Guid.NewGuid():N}.xml");
+        try
+        {
+            await new VerilatorTool().GenerateXmlAsync(
+                configuration, Path.GetDirectoryName(projectPath)!, xmlPath, CancellationToken.None);
+            return new VerilatorXmlAstReader().Read(xmlPath);
+        }
+        finally
+        {
+            File.Delete(xmlPath);
+        }
     }
 
     private static string ResolveRepoFile(string relativePath)

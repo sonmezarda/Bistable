@@ -17,10 +17,11 @@ public sealed class SampleCoverageTests
     ];
 
     [Fact]
-    public void Arnicomp_MetadataXml_HasNoSilentSchematicCoverageMisses()
+    [Trait("Category", "Integration")]
+    public async Task Arnicomp_MetadataXml_HasNoSilentSchematicCoverageMisses()
     {
         VerilatorXmlAstReader reader = new();
-        DesignAst design = ReadArnicompMetadataXml(reader);
+        DesignAst design = await ReadGeneratedSampleXmlAsync("arnicomp", "arnicomp.bistable.json", reader);
 
         SchematicCoverageReport report = SchematicCoverageAnalyzer.Analyze(design);
 
@@ -83,34 +84,10 @@ public sealed class SampleCoverageTests
         }
     }
 
-    private static DesignAst ReadArnicompMetadataXml(VerilatorXmlAstReader reader)
-    {
-        string sourcePath = ResolveRepoFile("samples/arnicomp/.bistable/metadata/arnicomp_top.xml");
-        for (int attempt = 0; attempt < 10; attempt++)
-        {
-            string tempPath = Path.Combine(Path.GetTempPath(), $"bistable-arnicomp-{Guid.NewGuid():N}.xml");
-            try
-            {
-                File.Copy(sourcePath, tempPath);
-                return reader.Read(tempPath);
-            }
-            catch (System.Xml.XmlException) when (attempt < 9)
-            {
-                Thread.Sleep(50);
-            }
-            finally
-            {
-                if (File.Exists(tempPath))
-                {
-                    File.Delete(tempPath);
-                }
-            }
-        }
-
-        throw new InvalidOperationException("Unreachable arnicomp metadata read retry state.");
-    }
-
-    private static async Task<DesignAst> ReadGeneratedSampleXmlAsync(string sampleName, string projectFileName)
+    private static async Task<DesignAst> ReadGeneratedSampleXmlAsync(
+        string sampleName,
+        string projectFileName,
+        VerilatorXmlAstReader? reader = null)
     {
         string sampleDirectory = ResolveRepoDirectory(Path.Combine("samples", sampleName));
         string projectPath = Path.Combine(sampleDirectory, projectFileName);
@@ -124,8 +101,7 @@ public sealed class SampleCoverageTests
             VerilatorTool tool = new();
             await tool.GenerateXmlAsync(configuration, sampleDirectory, outputXmlPath, CancellationToken.None);
 
-            VerilatorXmlAstReader reader = new();
-            return reader.Read(outputXmlPath);
+            return (reader ?? new VerilatorXmlAstReader()).Read(outputXmlPath);
         }
         finally
         {
@@ -242,23 +218,6 @@ public sealed class SampleCoverageTests
                 }
                 break;
         }
-    }
-
-    private static string ResolveRepoFile(string relativePath)
-    {
-        DirectoryInfo? dir = new(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            string candidate = Path.Combine(dir.FullName, relativePath);
-            if (File.Exists(candidate))
-            {
-                return candidate;
-            }
-
-            dir = dir.Parent;
-        }
-
-        throw new FileNotFoundException($"Could not locate repo file '{relativePath}'.");
     }
 
     private static string ResolveRepoDirectory(string relativePath)

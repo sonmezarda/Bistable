@@ -1,4 +1,5 @@
 using Bistable.Core.Design.Ast;
+using Bistable.Core.Projects;
 using Bistable.Verilator;
 
 namespace Bistable.Tests.Ast;
@@ -164,17 +165,27 @@ public sealed class TempFolderTests
     }
 
     [Fact]
-    public void EndToEnd_ArnicompTopVdfgTmpsAreFoldedWhenSingleConsumer()
+    [Trait("Category", "Integration")]
+    public async Task EndToEnd_ArnicompTopVdfgTmpsAreFoldedWhenSingleConsumer()
     {
-        string path = Path.Combine(
+        string sampleDirectory = Path.GetFullPath(Path.Combine(
             AppContext.BaseDirectory,
             "..", "..", "..", "..", "..",
-            "samples", "arnicomp", ".bistable", "metadata", "arnicomp_top.xml");
+            "samples", "arnicomp"));
+        ProjectConfiguration configuration = await ProjectConfiguration.LoadAsync(
+            Path.Combine(sampleDirectory, "arnicomp.bistable.json"), CancellationToken.None);
+        string path = Path.Combine(Path.GetTempPath(), $"bistable-tempfolder-{Guid.NewGuid():N}.xml");
+        DesignAst ast;
+        try
+        {
+            await new VerilatorTool().GenerateXmlAsync(configuration, sampleDirectory, path, CancellationToken.None);
+            ast = new VerilatorXmlAstReader().Read(path);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
 
-        if (!File.Exists(path))
-            return;
-
-        DesignAst ast = new VerilatorXmlAstReader().Read(Path.GetFullPath(path));
         foreach (ModuleAst module in ast.Modules)
         {
             HashSet<string> tmpDefs = module.ContAssigns
