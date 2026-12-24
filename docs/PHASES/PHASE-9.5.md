@@ -1,5 +1,8 @@
 # Faz 9.5 — Workbench Architecture Spike: Theia + .NET Engine Host
 
+> **2026-12-24:** Ürün yönü VS Code eklentisine çevrildi; bu faz sona erdi. Bkz.
+> [V0.1_DECISIONS.md](../V0.1_DECISIONS.md). Aşağısı geçmiş kaydıdır.
+
 **Plan kaydı:** [docs/ROADMAP.md](../ROADMAP.md)
 **Karar sahibi:** Ürün sahibi, 2026-07-17
 **Durum:** Aktif — stratejik yön sahibi tarafından kabul edildi; göç kapıları uygulanıyor

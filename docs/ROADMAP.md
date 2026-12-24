@@ -1,6 +1,6 @@
 # Bistable — Vizyon Yol Haritası (Plan of Record)
 
-**Tarih:** 2026-07-17
+**Tarih:** 2026-07-17 · **Son güncelleme:** 2026-12-24
 **Kaynak analiz:** [VISION_GAP_ANALYSIS.md](VISION_GAP_ANALYSIS.md)
 **Statü:** Bu dosya, projenin **tek geçerli plan kaydıdır**. Yeni iş önerileri
 önce bu sıraya vurulur; sıradaki faz kapanmadan sonrakine geçilmez
@@ -13,7 +13,29 @@ Yaz → Gör → Sür → Anla döngüsü: SystemVerilog yazarken şematik anın
 görülür. Ek eksenler: tek-tık testbench, şematik export, sentezli hâlde de canlı
 test, extension destekli profesyonel açık kaynak araç.
 
-## Faz defteri
+## Geçerli plan — v0.1 VS Code eklentisi (2026-12-24)
+
+Kararlar ve gerekçeli kapsam: [V0.1_DECISIONS.md](V0.1_DECISIONS.md). Sıra bağlayıcıdır:
+
+| Aşama | İçerik | Durum |
+|---|---|---|
+| **0. Temel** | Theia dalını doğrulayıp birleştirme, Verilator JSON çıktısına geçiş | ▶ Başladı |
+| **1. Gör** | Kaydet → hatalar, hiyerarşik şema, koda gitme | — |
+| **2. Sür** | Giriş sürme, tick/reset, canlı iç sinyaller | — |
+| **3. CPU** | `.hex` yükleme, bellek/register, N cycle, VCD → v0.1 yayını | — |
+
+Aşağıdaki faz defterinde açık kalan işlerin yeni yeri:
+
+| Faz | Yeni yeri |
+|---|---|
+| 9.5 (Theia) | VS Code eklentisi kararıyla sona erdi; kodu Aşama 1–2'de taşınır |
+| 11 (Testbench) | v0.2'nin ilk işi |
+| 13 (Gate-level) | v0.2, testbench'ten sonra |
+| 10 (Export), 12 (Sağlık), 14 (Platformlaşma) | v0.1 dışında; v0.1 sonrasında yeniden sıralanır |
+
+## Faz defteri (2026-07-17 kaydı)
+
+> Sıra ve öncelikler için yukarıdaki plan geçerlidir; bu bölüm geçmiş kaydıdır.
 
 ### Tarihsel fazlar (tamamlandı / eritildi — dosyaları kayıt olarak kalır)
 

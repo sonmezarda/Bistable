@@ -7,6 +7,12 @@
 > **Last reconciled with code:** 2026-07-18. If you find code that contradicts
 > this file, trust the code and update this file in the same change.
 
+> **Direction change (2026-12-24):** the product is now a **VS Code extension**
+> targeting Linux + WSL2. Avalonia is frozen (no new features) and the Theia
+> shell is retired; its schematic/protocol/simulation code moves into the
+> extension. Read `docs/V0.1_DECISIONS.md` first. Where §1, §5 or §6 below
+> describe Theia or Phase 9.5 as active work, that is history.
+
 ---
 
 ## 1. What Bistable is
@@ -84,13 +90,14 @@ abstraction removes proven duplication:
 | Doc | Use for |
 |-----|---------|
 | `AGENTS.md` (this file) | Orientation, real state, guardrails |
-| `docs/ROADMAP.md` | **PLAN OF RECORD (2026-07-16):** binding phase order 7→14 for the vision. Check here before starting or proposing ANY work. |
+| `docs/V0.1_DECISIONS.md` | **Owner-approved v0.1 decisions (2026-12-24):** audience, scope, platform, schematic rules, stage gates |
+| `docs/ROADMAP.md` | **PLAN OF RECORD (updated 2026-12-24):** binding v0.1 stage order 0→3. Check here before starting or proposing ANY work. |
 | `docs/VISION_GAP_ANALYSIS.md` | **North star (2026-07-16):** owner's 6-goal vision vs. reality; the evidence behind the roadmap. Read before proposing new features. |
 | `docs/ARCHITECTURE.md` | Project layout, ELK pipeline (§5), threading model |
 | `docs/SCHEMATIC_ROUTING_BACKENDS.md` | Which router backend is active and why |
 | `docs/ELK_ROUTING_PERFORMANCE_ANALYSIS.md` | ELK routing presets + perf numbers (2026-06-12) |
 | `docs/GATE_LEVEL_SCHEMATIC.md` | User-facing gate viewer behavior |
-| `docs/PHASES/PHASE-9.5.md` | **Active work:** owner-approved Theia + .NET Engine Host workbench spike; measured go/no-go before more UI-heavy phases |
+| `docs/PHASES/PHASE-9.5.md` | **Ended 2026-12-24** (replaced by the VS Code extension): owner-approved Theia + .NET Engine Host workbench spike; measured go/no-go before more UI-heavy phases |
 | `docs/PHASES/PHASE-9.md` | Live-reload backend complete; Avalonia Source/dock manual UI gate rejected and moved to Phase 9.5 |
 | `docs/PHASES/PHASE-6.5.md` + `docs/HANDOFFS/PHASE-6.5-GATE-PIN-LABELS-NEXT.md` | Historical gate-level status; remaining closure moved to Phase 13 |
 | `docs/RTL_SCHEMATIC_VISUAL_ISSUES.md` | RTL-schematic expand-defects: Issues 1–5 **done** (2026-07-16); open follow-ups = Issue 4 **Stage 2** (MemoryWritePrimitive) + pending user visual acceptance on `riscv_single_cycle` |
