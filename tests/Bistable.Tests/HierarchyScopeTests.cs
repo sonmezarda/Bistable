@@ -6,6 +6,9 @@ namespace Bistable.Tests;
 
 public sealed class HierarchyScopeTests
 {
+    // The first build also compiles the Verilator runtime, which is slow on busy CI machines.
+    private static readonly TimeSpan WorkerBuildTimeout = TimeSpan.FromSeconds(90);
+
     [Fact]
     public async Task SelectingHierarchyNodeFiltersTraceSignalsByExactScope()
     {
@@ -17,7 +20,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedHierarchyPath = "system_top.u_core.u_logic";
 
@@ -49,7 +52,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
         await WaitUntilAsync(() => viewModel.HierarchyTraceScopeSummaries.Count > 0, TimeSpan.FromSeconds(5));
 
         SignalViewModel sum = viewModel.TraceSignals.Single(signal => signal.Name == "system_top.u_core.u_logic.sum");
@@ -78,7 +81,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedSchematicSignalName = "system_top.u_core.u_logic.parity";
 
@@ -149,7 +152,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedHierarchyPath = "system_top.u_core.u_logic";
 
@@ -171,7 +174,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedHierarchyPath = "system_top.u_core";
 
@@ -201,7 +204,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedHierarchyPath = "system_top.u_core";
 
@@ -224,7 +227,7 @@ public sealed class HierarchyScopeTests
         viewModel.LiveModeEnabled = false;
         viewModel.BuildCommand.Execute(null);
 
-        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, TimeSpan.FromSeconds(20));
+        await WaitUntilAsync(() => viewModel.TraceSignals.Count > 0, WorkerBuildTimeout);
 
         viewModel.SelectedHierarchyPath = "system_top.u_core";
 
