@@ -386,8 +386,11 @@ public sealed class SimulationWorkerBuilder(string verilatorExecutablePath = "ve
         builder.AppendLine("}");
         builder.AppendLine();
         builder.AppendLine("int main(int argc, char** argv) {");
-        builder.AppendLine("    Verilated::commandArgs(argc, argv);");
-        builder.AppendLine($"    auto model = std::make_unique<{modelType}>();");
+        // A context keeps the trace callbacks of every model created in it, so a model
+        // rebuilt by "reset" needs a fresh one; sharing it would call into the freed model.
+        builder.AppendLine("    auto context = std::make_unique<VerilatedContext>();");
+        builder.AppendLine("    context->commandArgs(argc, argv);");
+        builder.AppendLine($"    auto model = std::make_unique<{modelType}>(context.get());");
         if (options.TraceEnabled)
         {
             builder.AppendLine("    auto tracer = create_trace(*model);");
@@ -458,9 +461,13 @@ public sealed class SimulationWorkerBuilder(string verilatorExecutablePath = "ve
         builder.AppendLine("                time = 0;");
         if (options.TraceEnabled)
         {
-            builder.AppendLine("                if (tracer) { tracer->close(); }");
+            builder.AppendLine("                if (tracer) { tracer->close(); tracer.reset(); }");
         }
-        builder.AppendLine("                model = std::make_unique<" + modelType + ">();");
+        builder.AppendLine("                model.reset();");
+        builder.AppendLine("                context.reset();");
+        builder.AppendLine("                context = std::make_unique<VerilatedContext>();");
+        builder.AppendLine("                context->commandArgs(argc, argv);");
+        builder.AppendLine("                model = std::make_unique<" + modelType + ">(context.get());");
         // Phase 3: probe lambdas captured the OLD rootp pointer; rebuild the
         // probe table against the freshly-constructed model. Forced signals
         // persist across reset by design (the GUI's "this pin is held" semantics).
@@ -666,7 +673,7 @@ public sealed class SimulationWorkerBuilder(string verilatorExecutablePath = "ve
     private static void AppendTraceSupport(StringBuilder builder, string modelType, WorkerGenerationOptions options)
     {
         builder.AppendLine("std::unique_ptr<trace_file_t> create_trace(" + modelType + "& model) {");
-        builder.AppendLine("    Verilated::traceEverOn(true);");
+        builder.AppendLine("    model.contextp()->traceEverOn(true);");
         builder.AppendLine("    auto trace = std::make_unique<trace_file_t>();");
         builder.AppendLine("    model.trace(trace.get(), " + Math.Max(1, options.TraceDepth).ToString(CultureInfo.InvariantCulture) + ");");
         builder.AppendLine("    trace->open(\"" + options.TraceFileName + "\");");
