@@ -1,0 +1,211 @@
+<?xml version="1.0" ?>
+<!-- DESCRIPTION: Verilator output: XML representation of netlist -->
+<verilator_xml>
+  <cells>
+    <cell loc="d,3,8,3,13" name="probe" submodname="probe" hier="probe">
+      <cell loc="d,9,19,9,20" name="u" submodname="leaf" hier="probe.gen__BRA__0__KET__.u"/>
+      <cell loc="d,9,19,9,20" name="u" submodname="leaf" hier="probe.gen__BRA__1__KET__.u"/>
+    </cell>
+  </cells>
+  <netlist>
+    <module loc="d,3,8,3,13" name="probe" origName="probe" topModule="1">
+      <var loc="d,3,44,3,47" name="clk" dtype_id="1" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var loc="d,3,49,3,54" name="rst_n" dtype_id="1" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var loc="d,3,81,3,82" name="a" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="a"/>
+      <var loc="d,3,84,3,85" name="b" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="b"/>
+      <var loc="d,3,110,3,112" name="pk" dtype_id="3" dir="input" pinIndex="5" vartype="port" origName="pk"/>
+      <var loc="d,4,30,4,33" name="ext" dtype_id="4" dir="output" pinIndex="6" vartype="logic" origName="ext"/>
+      <var loc="d,4,48,4,50" name="lt" dtype_id="1" dir="output" pinIndex="7" vartype="logic" origName="lt"/>
+      <var loc="d,4,71,4,72" name="g" dtype_id="5" dir="output" pinIndex="8" vartype="logic" origName="g"/>
+      <var loc="d,4,93,4,96" name="rep" dtype_id="5" dir="output" pinIndex="9" vartype="logic" origName="rep"/>
+      <var loc="d,4,110,4,112" name="st" dtype_id="6" dir="output" pinIndex="10" vartype="st_t" origName="st"/>
+      <var loc="d,4,133,4,135" name="y2" dtype_id="7" dir="output" pinIndex="11" vartype="logic" origName="y2"/>
+      <var loc="d,5,26,5,27" name="K" dtype_id="5" vartype="logic" origName="K" localparam="true">
+        <const loc="d,5,30,5,35" name="8&apos;ha5" dtype_id="5"/>
+      </var>
+      <var loc="d,6,8,6,13" name="state" dtype_id="6" vartype="st_t" origName="state"/>
+      <begin loc="d,8,3,8,6" name="gen">
+        <var loc="d,8,15,8,16" name="i" dtype_id="8" vartype="integer" origName="i"/>
+      </begin>
+      <begin loc="d,9,19,9,20" name="gen[0]">
+        <instance loc="d,9,19,9,20" name="u" defName="leaf" origName="u">
+          <port loc="d,9,23,9,24" name="a" direction="in" portIndex="1">
+            <sel loc="d,9,27,9,28" dtype_id="7">
+              <varref loc="d,9,25,9,27" name="pk" dtype_id="3"/>
+              <const loc="d,9,27,9,28" name="3&apos;h0" dtype_id="9"/>
+              <const loc="d,9,27,9,28" name="32&apos;h4" dtype_id="10"/>
+            </sel>
+          </port>
+          <port loc="d,9,34,9,35" name="y" direction="out" portIndex="2">
+            <sel loc="d,9,37,9,38" dtype_id="7">
+              <varref loc="d,9,36,9,37" name="g" dtype_id="5"/>
+              <const loc="d,9,39,9,40" name="3&apos;h0" dtype_id="11"/>
+              <const loc="d,9,45,9,46" name="32&apos;sh4" dtype_id="12"/>
+            </sel>
+          </port>
+        </instance>
+      </begin>
+      <begin loc="d,9,19,9,20" name="gen[1]">
+        <instance loc="d,9,19,9,20" name="u" defName="leaf" origName="u">
+          <port loc="d,9,23,9,24" name="a" direction="in" portIndex="1">
+            <sel loc="d,9,27,9,28" dtype_id="7">
+              <varref loc="d,9,25,9,27" name="pk" dtype_id="3"/>
+              <const loc="d,9,27,9,28" name="3&apos;h4" dtype_id="9"/>
+              <const loc="d,9,27,9,28" name="32&apos;h4" dtype_id="10"/>
+            </sel>
+          </port>
+          <port loc="d,9,34,9,35" name="y" direction="out" portIndex="2">
+            <sel loc="d,9,37,9,38" dtype_id="7">
+              <varref loc="d,9,36,9,37" name="g" dtype_id="5"/>
+              <const loc="d,9,39,9,40" name="3&apos;h4" dtype_id="11"/>
+              <const loc="d,9,45,9,46" name="32&apos;sh4" dtype_id="12"/>
+            </sel>
+          </port>
+        </instance>
+      </begin>
+      <always loc="d,11,3,11,12">
+        <sentree loc="d,11,13,11,14">
+          <senitem loc="d,11,15,11,22" edgeType="POS">
+            <varref loc="d,11,23,11,26" name="clk" dtype_id="1"/>
+          </senitem>
+          <senitem loc="d,11,30,11,37" edgeType="NEG">
+            <varref loc="d,11,38,11,43" name="rst_n" dtype_id="1"/>
+          </senitem>
+        </sentree>
+        <if loc="d,11,45,11,47">
+          <varref loc="d,11,50,11,55" name="rst_n" dtype_id="1"/>
+          <begin>
+            <case loc="d,11,84,11,88">
+              <varref loc="d,11,90,11,95" name="state" dtype_id="6"/>
+              <caseitem loc="d,11,107,11,108">
+                <const loc="d,11,97,11,101" name="2&apos;h0" dtype_id="6"/>
+                <const loc="d,11,103,11,107" name="2&apos;h2" dtype_id="6"/>
+                <assigndly loc="d,11,115,11,117" dtype_id="6">
+                  <const loc="d,11,118,11,121" name="2&apos;h1" dtype_id="6"/>
+                  <varref loc="d,11,109,11,114" name="state" dtype_id="6"/>
+                </assigndly>
+              </caseitem>
+              <caseitem loc="d,11,126,11,127">
+                <const loc="d,11,123,11,126" name="2&apos;h1" dtype_id="6"/>
+                <begin loc="d,11,128,11,133">
+                  <assigndly loc="d,11,140,11,142" dtype_id="6">
+                    <const loc="d,11,143,11,147" name="2&apos;h2" dtype_id="6"/>
+                    <varref loc="d,11,134,11,139" name="state" dtype_id="6"/>
+                  </assigndly>
+                </begin>
+              </caseitem>
+              <caseitem loc="d,11,153,11,160">
+                <assigndly loc="d,11,168,11,170" dtype_id="6">
+                  <const loc="d,11,171,11,175" name="2&apos;h0" dtype_id="6"/>
+                  <varref loc="d,11,162,11,167" name="state" dtype_id="6"/>
+                </assigndly>
+              </caseitem>
+            </case>
+          </begin>
+          <begin>
+            <assigndly loc="d,11,63,11,65" dtype_id="6">
+              <const loc="d,11,66,11,70" name="2&apos;h0" dtype_id="6"/>
+              <varref loc="d,11,57,11,62" name="state" dtype_id="6"/>
+            </assigndly>
+          </begin>
+        </if>
+      </always>
+      <always loc="d,12,3,12,14">
+        <begin loc="d,12,15,12,20">
+          <assign loc="d,12,24,12,25" dtype_id="7">
+            <const loc="d,12,27,12,28" name="4&apos;h5" dtype_id="7"/>
+            <varref loc="d,12,21,12,23" name="y2" dtype_id="7"/>
+          </assign>
+          <if loc="d,12,34,12,36">
+            <varref loc="d,12,38,12,40" name="lt" dtype_id="1"/>
+            <begin>
+              <assign loc="d,12,45,12,46" dtype_id="7">
+                <const loc="d,12,47,12,51" name="4&apos;h3" dtype_id="7"/>
+                <varref loc="d,12,42,12,44" name="y2" dtype_id="7"/>
+              </assign>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign loc="d,7,14,7,15" dtype_id="4">
+        <extends loc="d,7,16,7,17" dtype_id="13" width="16" widthminv="8">
+          <varref loc="d,3,81,3,82" name="a" dtype_id="2"/>
+        </extends>
+        <varref loc="d,4,30,4,33" name="ext" dtype_id="4"/>
+      </contassign>
+      <contassign loc="d,7,29,7,30" dtype_id="1">
+        <lts loc="d,7,33,7,34" dtype_id="1">
+          <varref loc="d,3,81,3,82" name="a" dtype_id="2"/>
+          <varref loc="d,3,84,3,85" name="b" dtype_id="2"/>
+        </lts>
+        <varref loc="d,4,48,4,50" name="lt" dtype_id="1"/>
+      </contassign>
+      <contassign loc="d,7,49,7,50" dtype_id="5">
+        <replicate loc="d,7,53,7,54" dtype_id="5">
+          <sel loc="d,7,55,7,56" dtype_id="1">
+            <varref loc="d,3,81,3,82" name="a" dtype_id="2"/>
+            <const loc="d,7,55,7,56" name="32&apos;h0" dtype_id="10"/>
+            <const loc="d,7,55,7,56" name="32&apos;h1" dtype_id="10"/>
+          </sel>
+          <const loc="d,7,52,7,53" name="32&apos;sh8" dtype_id="12"/>
+        </replicate>
+        <varref loc="d,4,93,4,96" name="rep" dtype_id="5"/>
+      </contassign>
+      <contassign loc="d,7,72,7,73" dtype_id="6">
+        <varref loc="d,6,8,6,13" name="state" dtype_id="6"/>
+        <varref loc="d,4,110,4,112" name="st" dtype_id="6"/>
+      </contassign>
+    </module>
+    <package loc="d,1,9,1,14" name="p_pkg" origName="p_pkg">
+      <typedef loc="d,1,59,1,63" name="st_t" dtype_id="6"/>
+    </package>
+    <module loc="d,2,8,2,12" name="leaf" origName="leaf">
+      <var loc="d,2,29,2,30" name="W" dtype_id="14" vartype="int" origName="W" param="true">
+        <const loc="d,2,33,2,34" name="32&apos;sh4" dtype_id="12"/>
+      </var>
+      <var loc="d,2,57,2,58" name="a" dtype_id="7" dir="input" pinIndex="1" vartype="logic" origName="a"/>
+      <var loc="d,2,81,2,82" name="y" dtype_id="7" dir="output" pinIndex="2" vartype="logic" origName="y"/>
+      <contassign loc="d,2,94,2,95" dtype_id="7">
+        <not loc="d,2,96,2,97" dtype_id="7">
+          <varref loc="d,2,57,2,58" name="a" dtype_id="7"/>
+        </not>
+        <varref loc="d,2,81,2,82" name="y" dtype_id="7"/>
+      </contassign>
+    </module>
+    <typetable loc="a,0,0,0,0">
+      <voiddtype loc="c,51,21,51,30" id="15"/>
+      <basicdtype loc="d,8,15,8,16" id="8" name="integer" left="31" right="0" signed="true"/>
+      <basicdtype loc="d,2,25,2,28" id="14" name="int" left="31" right="0" signed="true"/>
+      <basicdtype loc="d,1,42,1,46" id="6" name="logic" left="1" right="0"/>
+      <enumdtype loc="d,1,24,1,28" id="16" name="p_pkg::st_t" sub_dtype_id="6">
+        <enumitem loc="d,1,42,1,46" name="IDLE" dtype_id="6">
+          <const loc="d,1,42,1,46" name="2&apos;h0" dtype_id="6"/>
+        </enumitem>
+        <enumitem loc="d,1,48,1,51" name="RUN" dtype_id="6">
+          <const loc="d,1,48,1,51" name="2&apos;h1" dtype_id="6"/>
+        </enumitem>
+        <enumitem loc="d,1,53,1,57" name="DONE" dtype_id="6">
+          <const loc="d,1,53,1,57" name="2&apos;h2" dtype_id="6"/>
+        </enumitem>
+      </enumdtype>
+      <basicdtype loc="d,3,38,3,43" id="1" name="logic"/>
+      <basicdtype loc="d,3,62,3,67" id="2" name="logic" left="7" right="0" signed="true"/>
+      <basicdtype loc="d,3,93,3,98" id="7" name="logic" left="3" right="0"/>
+      <packarraydtype loc="d,3,99,3,100" id="3" sub_dtype_id="7">
+        <range loc="d,3,99,3,100">
+          <const loc="d,3,100,3,101" name="32&apos;sh1" dtype_id="12"/>
+          <const loc="d,3,102,3,103" name="32&apos;sh0" dtype_id="12"/>
+        </range>
+      </packarraydtype>
+      <basicdtype loc="d,4,10,4,15" id="4" name="logic" left="15" right="0" signed="true"/>
+      <basicdtype loc="d,4,59,4,64" id="5" name="logic" left="7" right="0"/>
+      <refdtype loc="d,4,105,4,109" id="17" name="st_t" sub_dtype_id="6"/>
+      <refdtype loc="d,6,3,6,7" id="18" name="st_t" sub_dtype_id="6"/>
+      <basicdtype loc="d,7,55,7,56" id="11" name="logic" left="2" right="0" signed="true"/>
+      <basicdtype loc="d,7,56,7,57" id="9" name="logic" left="2" right="0"/>
+      <basicdtype loc="d,3,100,3,101" id="12" name="logic" left="31" right="0" signed="true"/>
+      <basicdtype loc="d,7,55,7,56" id="10" name="logic" left="31" right="0"/>
+      <basicdtype loc="a,0,0,0,0" id="13" name="logic" left="15" right="0"/>
+    </typetable>
+  </netlist>
+</verilator_xml>

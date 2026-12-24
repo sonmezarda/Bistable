@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<!-- DESCRIPTION: Verilator output: XML representation of netlist -->
+<verilator_xml>
+  <cells>
+    <cell loc="d,4,8,4,19" name="memory_demo" submodname="memory_demo" hier="memory_demo"/>
+  </cells>
+  <netlist>
+    <module loc="d,4,8,4,19" name="memory_demo" origName="memory_demo" topModule="1">
+      <var loc="d,5,25,5,28" name="clk" dtype_id="1" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var loc="d,6,25,6,27" name="we" dtype_id="1" dir="input" pinIndex="2" vartype="logic" origName="we"/>
+      <var loc="d,7,25,7,29" name="addr" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="addr"/>
+      <var loc="d,8,25,8,28" name="din" dtype_id="3" dir="input" pinIndex="4" vartype="logic" origName="din"/>
+      <var loc="d,9,25,9,29" name="dout" dtype_id="3" dir="output" pinIndex="5" vartype="logic" origName="dout"/>
+      <var loc="d,11,17,11,20" name="mem" dtype_id="4" vartype="" origName="mem"/>
+      <always loc="d,13,5,13,14">
+        <sentree loc="d,13,15,13,16">
+          <senitem loc="d,13,17,13,24" edgeType="POS">
+            <varref loc="d,13,25,13,28" name="clk" dtype_id="1"/>
+          </senitem>
+        </sentree>
+        <begin loc="d,13,30,13,35">
+          <if loc="d,14,9,14,11">
+            <varref loc="d,14,13,14,15" name="we" dtype_id="1"/>
+            <begin>
+              <assigndly loc="d,14,27,14,29" dtype_id="3">
+                <varref loc="d,14,30,14,33" name="din" dtype_id="3"/>
+                <arraysel loc="d,14,20,14,21" dtype_id="3">
+                  <varref loc="d,14,17,14,20" name="mem" dtype_id="4"/>
+                  <varref loc="d,14,21,14,25" name="addr" dtype_id="2"/>
+                </arraysel>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign loc="d,17,17,17,18" dtype_id="3">
+        <arraysel loc="d,17,22,17,23" dtype_id="3">
+          <varref loc="d,11,17,11,20" name="mem" dtype_id="4"/>
+          <varref loc="d,7,25,7,29" name="addr" dtype_id="2"/>
+        </arraysel>
+        <varref loc="d,9,25,9,29" name="dout" dtype_id="3"/>
+      </contassign>
+    </module>
+    <typetable loc="a,0,0,0,0">
+      <voiddtype loc="c,51,21,51,30" id="5"/>
+      <basicdtype loc="d,5,12,5,17" id="1" name="logic"/>
+      <basicdtype loc="d,7,12,7,17" id="2" name="logic" left="3" right="0"/>
+      <basicdtype loc="d,8,12,8,17" id="3" name="logic" left="7" right="0"/>
+      <unpackarraydtype loc="d,11,21,11,22" id="4" sub_dtype_id="3">
+        <range loc="d,11,21,11,22">
+          <const loc="d,11,22,11,23" name="32&apos;sh0" dtype_id="6"/>
+          <const loc="d,11,24,11,26" name="32&apos;shf" dtype_id="6"/>
+        </range>
+      </unpackarraydtype>
+      <basicdtype loc="d,11,22,11,23" id="6" name="logic" left="31" right="0" signed="true"/>
+    </typetable>
+  </netlist>
+</verilator_xml>

@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.IO;
 using Bistable.App.Services;
 using Bistable.App.Services.Routing.Elk;
@@ -6,69 +5,51 @@ using Bistable.App.ViewModels;
 using Bistable.Core.Design;
 using Bistable.Core.Design.Ast;
 using Bistable.Core.Design.Schematic;
+using Bistable.Verilator;
 
 namespace Bistable.Snapshots;
 
 /// <summary>
-/// Phase 2 P2-9: end-to-end golden snapshots built from the real samples/arnicomp project.
-/// These tests require Verilator to elaborate the design and are skipped when it is absent.
+/// Phase 2 P2-9: end-to-end golden snapshots built from a recorded
+/// elaboration of samples/arnicomp.
 ///
 /// Regenerate with: BISTABLE_REGENERATE_SNAPSHOTS=1 dotnet test tests/Bistable.Snapshots --filter "Category=Integration"
 /// </summary>
 [Trait("Category", "Integration")]
-[Trait("RequiresVerilator", "true")]
 public sealed class ArnicompSnapshotTests
 {
-    // ── skip guard ───────────────────────────────────────────────────────────
-
-    private static bool HasVerilator()
+    // The recorded elaboration keeps the goldens independent of the installed Verilator:
+    // releases differ in which intermediate signals they optimize away.
+    private static DesignAst LoadDesign()
     {
-        try
+        for (DirectoryInfo? dir = new(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            ProcessStartInfo psi = new("which", "verilator") { RedirectStandardOutput = true };
-            Process? p = Process.Start(psi);
-            p!.WaitForExit(2000);
-            return p.ExitCode == 0;
+            string candidate = Path.Combine(
+                dir.FullName, "tests", "Bistable.Snapshots", "fixtures", "arnicomp-verilator-5.020.xml");
+            if (File.Exists(candidate)) return new VerilatorXmlAstReader().Read(candidate);
         }
-        catch { return false; }
-    }
-
-    private static string ResolveProjectPath()
-    {
-        // Walk up from the test output directory until we find samples/arnicomp.
-        DirectoryInfo? dir = new(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            string candidate = Path.Combine(dir.FullName, "samples", "arnicomp", "arnicomp.bistable.json");
-            if (File.Exists(candidate)) return candidate;
-            dir = dir.Parent;
-        }
-        throw new FileNotFoundException("Could not locate samples/arnicomp/arnicomp.bistable.json from test output dir.");
+        throw new FileNotFoundException("Could not locate the arnicomp elaboration fixture.");
     }
 
     // ── snapshot 1: arnicomp top scope, collapsed ─────────────────────────────
 
     [Fact]
-    public async Task Snapshot_ArnicompTop_Collapsed()
+    public void Snapshot_ArnicompTop_Collapsed()
     {
-        if (!HasVerilator()) return;
+        DesignAst ast = LoadDesign();
+        ModuleAst top = ast.TopModule!;
 
-        DesignLoadResult result = await new DesignLoadService().LoadAsync(ResolveProjectPath(), CancellationToken.None);
-        ModuleAst top = result.Ast!.TopModule!;
-
-        ElkBuildResult elk = BuildElk(top, result.Ast!, result.Design, expandedPaths: null);
+        ElkBuildResult elk = BuildElk(top, ast, LegacyDesignFlattener.Flatten(ast, "arnicomp_top"), expandedPaths: null);
         SnapshotAssert.MatchesElkGraph("arnicomp-top", elk.Graph);
     }
 
     // ── snapshot 2: top scope with marl_i expanded (leaf module with FFs) ───
 
     [Fact]
-    public async Task Snapshot_ArnicompTop_ExpandedMarlI()
+    public void Snapshot_ArnicompTop_ExpandedMarlI()
     {
-        if (!HasVerilator()) return;
-
-        DesignLoadResult result = await new DesignLoadService().LoadAsync(ResolveProjectPath(), CancellationToken.None);
-        ModuleAst top = result.Ast!.TopModule!;
+        DesignAst ast = LoadDesign();
+        ModuleAst top = ast.TopModule!;
 
         // reg_marl is a leaf module (no sub-instances). P2-8b enables expanding it
         // to reveal the inner FF that implements the 16-bit address register.
@@ -78,26 +59,24 @@ public sealed class ArnicompSnapshotTests
             topName + ".marl_i"
         };
 
-        ElkBuildResult elk = BuildElk(top, result.Ast!, result.Design, expandedPaths: expanded);
+        ElkBuildResult elk = BuildElk(top, ast, LegacyDesignFlattener.Flatten(ast, "arnicomp_top"), expandedPaths: expanded);
         SnapshotAssert.MatchesElkGraph("arnicomp-top-expanded-marl_i", elk.Graph);
     }
 
     // ── snapshot 3: acc module (reg_cell) — FF + contassign ─────────────────
 
     [Fact]
-    public async Task Snapshot_ArnicompRegCell()
+    public void Snapshot_ArnicompRegCell()
     {
-        if (!HasVerilator()) return;
-
-        DesignLoadResult result = await new DesignLoadService().LoadAsync(ResolveProjectPath(), CancellationToken.None);
+        DesignAst ast = LoadDesign();
 
         // "acc" is an instance of module "reg_cell" in arnicomp_top.
         // Render the reg_cell scope directly (as if the user selected it in the hierarchy).
-        ModuleAst? regCell = result.Ast!.Modules.FirstOrDefault(m =>
+        ModuleAst? regCell = ast.Modules.FirstOrDefault(m =>
             string.Equals(m.Name, "reg_cell", StringComparison.OrdinalIgnoreCase));
         Assert.NotNull(regCell);
 
-        ElkBuildResult elk = BuildElk(regCell!, result.Ast!, result.Design, expandedPaths: null);
+        ElkBuildResult elk = BuildElk(regCell!, ast, LegacyDesignFlattener.Flatten(ast, "arnicomp_top"), expandedPaths: null);
         SnapshotAssert.MatchesElkGraph("arnicomp-reg-cell", elk.Graph);
     }
 
@@ -108,12 +87,10 @@ public sealed class ArnicompSnapshotTests
     // edges silently vanished — this snapshot guards against regressions in the
     // concat parser + builder bundle-node code path.
     [Fact]
-    public async Task Snapshot_ArnicompTop_ExpandedFlagRegI()
+    public void Snapshot_ArnicompTop_ExpandedFlagRegI()
     {
-        if (!HasVerilator()) return;
-
-        DesignLoadResult result = await new DesignLoadService().LoadAsync(ResolveProjectPath(), CancellationToken.None);
-        ModuleAst top = result.Ast!.TopModule!;
+        DesignAst ast = LoadDesign();
+        ModuleAst top = ast.TopModule!;
 
         string topName = top.Name;
         var expanded = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -121,7 +98,7 @@ public sealed class ArnicompSnapshotTests
             topName + ".flag_reg_i"
         };
 
-        ElkBuildResult elk = BuildElk(top, result.Ast!, result.Design, expandedPaths: expanded);
+        ElkBuildResult elk = BuildElk(top, ast, LegacyDesignFlattener.Flatten(ast, "arnicomp_top"), expandedPaths: expanded);
         SnapshotAssert.MatchesElkGraph("arnicomp-top-expanded-flag_reg_i", elk.Graph);
     }
 
@@ -131,12 +108,10 @@ public sealed class ArnicompSnapshotTests
     // namespace recursion threads concat bundles through every level — this was
     // the user-reported "hiçbir wire göremedim" regression for nested expand.
     [Fact]
-    public async Task Snapshot_ArnicompTop_ExpandedFlagRegI_AndFlagRegister()
+    public void Snapshot_ArnicompTop_ExpandedFlagRegI_AndFlagRegister()
     {
-        if (!HasVerilator()) return;
-
-        DesignLoadResult result = await new DesignLoadService().LoadAsync(ResolveProjectPath(), CancellationToken.None);
-        ModuleAst top = result.Ast!.TopModule!;
+        DesignAst ast = LoadDesign();
+        ModuleAst top = ast.TopModule!;
 
         string topName = top.Name;
         var expanded = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -145,7 +120,7 @@ public sealed class ArnicompSnapshotTests
             topName + ".flag_reg_i.flag_register",
         };
 
-        ElkBuildResult elk = BuildElk(top, result.Ast!, result.Design, expandedPaths: expanded);
+        ElkBuildResult elk = BuildElk(top, ast, LegacyDesignFlattener.Flatten(ast, "arnicomp_top"), expandedPaths: expanded);
         SnapshotAssert.MatchesElkGraph("arnicomp-top-expanded-flag_reg_i-and-flag_register", elk.Graph);
     }
 

@@ -1,0 +1,2846 @@
+<?xml version="1.0" ?>
+<!-- DESCRIPTION: Verilator output: XML representation of netlist -->
+<verilator_xml>
+  <cells>
+    <cell name="arnicomp_top" submodname="arnicomp_top" hier="arnicomp_top">
+      <cell name="bus_selector_i" submodname="bus_selector" hier="arnicomp_top.bus_selector_i"/>
+      <cell name="reg_a_i" submodname="reg_a" hier="arnicomp_top.reg_a_i">
+        <cell name="ra_cell" submodname="reg_cell__Rz1" hier="arnicomp_top.reg_a_i.ra_cell"/>
+      </cell>
+      <cell name="reg_b" submodname="reg_cell" hier="arnicomp_top.reg_b"/>
+      <cell name="reg_d" submodname="reg_cell" hier="arnicomp_top.reg_d"/>
+      <cell name="acc" submodname="reg_cell" hier="arnicomp_top.acc"/>
+      <cell name="marl_i" submodname="reg_marl" hier="arnicomp_top.marl_i">
+        <cell name="mar_cell" submodname="reg_cell__W10_Rz2" hier="arnicomp_top.marl_i.mar_cell"/>
+      </cell>
+      <cell name="prl" submodname="reg_cell" hier="arnicomp_top.prl"/>
+      <cell name="prh" submodname="reg_cell" hier="arnicomp_top.prh"/>
+      <cell name="lr" submodname="reg_cell__W10" hier="arnicomp_top.lr"/>
+      <cell name="sp_i" submodname="stack_pointer" hier="arnicomp_top.sp_i">
+        <cell name="sp_reg" submodname="reg_cell__W10_Rz2" hier="arnicomp_top.sp_i.sp_reg"/>
+      </cell>
+      <cell name="flag_reg_i" submodname="flag_reg" hier="arnicomp_top.flag_reg_i">
+        <cell name="flag_register" submodname="reg_cell__W4" hier="arnicomp_top.flag_reg_i.flag_register"/>
+      </cell>
+      <cell name="pc" submodname="program_counter" hier="arnicomp_top.pc">
+        <cell name="program_reg" submodname="reg_cell__W10_Rz2" hier="arnicomp_top.pc.program_reg"/>
+      </cell>
+      <cell name="instruction_decoder" submodname="control_decoder" hier="arnicomp_top.instruction_decoder">
+        <cell name="control_rom_i" submodname="control_rom" hier="arnicomp_top.instruction_decoder.control_rom_i"/>
+      </cell>
+      <cell name="alu_i" submodname="alu" hier="arnicomp_top.alu_i"/>
+      <cell name="jump_decoder" submodname="jump_logic" hier="arnicomp_top.jump_decoder"/>
+    </cell>
+  </cells>
+  <netlist>
+    <module name="arnicomp_top" origName="arnicomp_top" topModule="1">
+      <var name="STACK_PTR_RESET_VALUE" dtype_id="1" vartype="logic" origName="STACK_PTR_RESET_VALUE" param="true">
+        <const name="16&apos;h0" dtype_id="1"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="instruction" dtype_id="3" dir="input" pinIndex="3" vartype="logic" origName="instruction"/>
+      <var name="mem_rdata" dtype_id="3" dir="input" pinIndex="4" vartype="logic" origName="mem_rdata"/>
+      <var name="pc_out" dtype_id="1" dir="output" pinIndex="5" vartype="logic" origName="pc_out"/>
+      <var name="mem_addr" dtype_id="1" dir="output" pinIndex="6" vartype="logic" origName="mem_addr"/>
+      <var name="mem_wdata" dtype_id="3" dir="output" pinIndex="7" vartype="logic" origName="mem_wdata"/>
+      <var name="mem_wen" dtype_id="2" dir="output" pinIndex="8" vartype="logic" origName="mem_wen"/>
+      <var name="mem_ren" dtype_id="2" dir="output" pinIndex="9" vartype="logic" origName="mem_ren"/>
+      <var name="jump_taken" dtype_id="2" vartype="logic" origName="jump_taken"/>
+      <var name="jmp_select" dtype_id="4" vartype="logic" origName="jmp_select"/>
+      <var name="flush_next_instr" dtype_id="2" vartype="logic" origName="flush_next_instr"/>
+      <var name="inst_q" dtype_id="3" vartype="logic" origName="inst_q"/>
+      <var name="exec_instr" dtype_id="3" vartype="logic" origName="exec_instr"/>
+      <var name="zero_flag" dtype_id="2" vartype="logic" origName="zero_flag"/>
+      <var name="negative_flag" dtype_id="2" vartype="logic" origName="negative_flag"/>
+      <var name="carry_flag" dtype_id="2" vartype="logic" origName="carry_flag"/>
+      <var name="overflow_flag" dtype_id="2" vartype="logic" origName="overflow_flag"/>
+      <var name="z_reg_out" dtype_id="2" vartype="logic" origName="z_reg_out"/>
+      <var name="n_reg_out" dtype_id="2" vartype="logic" origName="n_reg_out"/>
+      <var name="c_reg_out" dtype_id="2" vartype="logic" origName="c_reg_out"/>
+      <var name="v_reg_out" dtype_id="2" vartype="logic" origName="v_reg_out"/>
+      <var name="alu_out" dtype_id="3" vartype="logic" origName="alu_out"/>
+      <var name="reg_a_out" dtype_id="3" vartype="logic" origName="reg_a_out"/>
+      <var name="reg_b_out" dtype_id="3" vartype="logic" origName="reg_b_out"/>
+      <var name="reg_d_out" dtype_id="3" vartype="logic" origName="reg_d_out"/>
+      <var name="acc_out" dtype_id="3" vartype="logic" origName="acc_out"/>
+      <var name="marl_out" dtype_id="3" vartype="logic" origName="marl_out"/>
+      <var name="marh_out" dtype_id="3" vartype="logic" origName="marh_out"/>
+      <var name="prl_out" dtype_id="3" vartype="logic" origName="prl_out"/>
+      <var name="prh_out" dtype_id="3" vartype="logic" origName="prh_out"/>
+      <var name="lrl_out" dtype_id="3" vartype="logic" origName="lrl_out"/>
+      <var name="lrh_out" dtype_id="3" vartype="logic" origName="lrh_out"/>
+      <var name="lr_out" dtype_id="1" vartype="logic" origName="lr_out"/>
+      <var name="pc_addr" dtype_id="1" vartype="logic" origName="pc_addr"/>
+      <var name="sp_out" dtype_id="1" vartype="logic" origName="sp_out"/>
+      <var name="is_push_instr" dtype_id="2" vartype="logic" origName="is_push_instr"/>
+      <var name="reg_a_we" dtype_id="2" vartype="logic" origName="reg_a_we"/>
+      <var name="reg_b_we" dtype_id="2" vartype="logic" origName="reg_b_we"/>
+      <var name="reg_d_we" dtype_id="2" vartype="logic" origName="reg_d_we"/>
+      <var name="acc_we" dtype_id="2" vartype="logic" origName="acc_we"/>
+      <var name="marl_we" dtype_id="2" vartype="logic" origName="marl_we"/>
+      <var name="marh_we" dtype_id="2" vartype="logic" origName="marh_we"/>
+      <var name="prl_we" dtype_id="2" vartype="logic" origName="prl_we"/>
+      <var name="prh_we" dtype_id="2" vartype="logic" origName="prh_we"/>
+      <var name="mem_we" dtype_id="2" vartype="logic" origName="mem_we"/>
+      <var name="bus" dtype_id="3" vartype="logic" origName="bus"/>
+      <var name="bus_sel_out" dtype_id="3" vartype="logic" origName="bus_sel_out"/>
+      <var name="alu_carry_in" dtype_id="2" vartype="logic" origName="alu_carry_in"/>
+      <var name="control_pins" dtype_id="5" vartype="ctrl_t" origName="control_pins"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <assigndly dtype_id="2">
+            <and dtype_id="2">
+              <varref name="rst_n" dtype_id="2"/>
+              <varref name="jump_taken" dtype_id="2"/>
+            </and>
+            <varref name="flush_next_instr" dtype_id="2"/>
+          </assigndly>
+        </begin>
+      </always>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <assigndly dtype_id="3">
+            <cond dtype_id="3">
+              <varref name="rst_n" dtype_id="2"/>
+              <varref name="instruction" dtype_id="3"/>
+              <const name="8&apos;h0" dtype_id="3"/>
+            </cond>
+            <varref name="inst_q" dtype_id="3"/>
+          </assigndly>
+        </begin>
+      </always>
+      <instance name="bus_selector_i" defName="bus_selector" origName="bus_selector_i">
+        <port name="sel" direction="in" portIndex="1">
+          <sel dtype_id="4">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h2" dtype_id="6"/>
+            <const name="32&apos;h3" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="out_en" direction="in" portIndex="2">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="a" direction="in" portIndex="3">
+          <varref name="reg_a_out" dtype_id="3"/>
+        </port>
+        <port name="d" direction="in" portIndex="4">
+          <varref name="reg_d_out" dtype_id="3"/>
+        </port>
+        <port name="b" direction="in" portIndex="5">
+          <varref name="reg_b_out" dtype_id="3"/>
+        </port>
+        <port name="acc" direction="in" portIndex="6">
+          <varref name="acc_out" dtype_id="3"/>
+        </port>
+        <port name="lrl" direction="in" portIndex="7">
+          <varref name="lrl_out" dtype_id="3"/>
+        </port>
+        <port name="lrh" direction="in" portIndex="8">
+          <varref name="lrh_out" dtype_id="3"/>
+        </port>
+        <port name="m" direction="in" portIndex="9">
+          <varref name="mem_rdata" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="10">
+          <varref name="bus_sel_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="reg_a_i" defName="reg_a" origName="reg_a_i">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="reg_a_we" dtype_id="2"/>
+        </port>
+        <port name="smsbra" direction="in" portIndex="4">
+          <const name="1&apos;h0" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="reg_a_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="reg_b" defName="reg_cell" origName="reg_b">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="reg_b_we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="reg_b_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="reg_d" defName="reg_cell" origName="reg_d">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="reg_d_we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="reg_d_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="acc" defName="reg_cell" origName="acc">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="acc_we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="alu_out" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="acc_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="marl_i" defName="reg_marl" origName="marl_i">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="marl_we" direction="in" portIndex="3">
+          <varref name="marl_we" dtype_id="2"/>
+        </port>
+        <port name="marh_we" direction="in" portIndex="4">
+          <varref name="marh_we" dtype_id="2"/>
+        </port>
+        <port name="inc" direction="in" portIndex="5">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h16" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="inc_dec_sel" direction="in" portIndex="6">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h6" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="inc_by_two" direction="in" portIndex="7">
+          <sel dtype_id="2">
+            <varref name="inst_q" dtype_id="3"/>
+            <const name="3&apos;h0" dtype_id="7"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="d" direction="in" portIndex="8">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="marl_out" direction="out" portIndex="9">
+          <varref name="marl_out" dtype_id="3"/>
+        </port>
+        <port name="marh_out" direction="out" portIndex="10">
+          <varref name="marh_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="prl" defName="reg_cell" origName="prl">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="prl_we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="prl_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="prh" defName="reg_cell" origName="prh">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="prh_we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="prh_out" dtype_id="3"/>
+        </port>
+      </instance>
+      <instance name="lr" defName="reg_cell__W10" origName="lr">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;hf" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="pc_addr" dtype_id="1"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="lr_out" dtype_id="1"/>
+        </port>
+      </instance>
+      <instance name="sp_i" defName="stack_pointer" origName="sp_i">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="update_en" direction="in" portIndex="3">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h5" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="inc_dec_sel" direction="in" portIndex="4">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h6" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="out" direction="out" portIndex="5">
+          <varref name="sp_out" dtype_id="1"/>
+        </port>
+      </instance>
+      <instance name="flag_reg_i" defName="flag_reg" origName="flag_reg_i">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h9" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="z_f_in" direction="in" portIndex="4">
+          <varref name="zero_flag" dtype_id="2"/>
+        </port>
+        <port name="n_f_in" direction="in" portIndex="5">
+          <varref name="negative_flag" dtype_id="2"/>
+        </port>
+        <port name="c_f_in" direction="in" portIndex="6">
+          <varref name="carry_flag" dtype_id="2"/>
+        </port>
+        <port name="v_f_in" direction="in" portIndex="7">
+          <varref name="overflow_flag" dtype_id="2"/>
+        </port>
+        <port name="z_f_out" direction="out" portIndex="8">
+          <varref name="z_reg_out" dtype_id="2"/>
+        </port>
+        <port name="n_f_out" direction="out" portIndex="9">
+          <varref name="n_reg_out" dtype_id="2"/>
+        </port>
+        <port name="c_f_out" direction="out" portIndex="10">
+          <varref name="c_reg_out" dtype_id="2"/>
+        </port>
+        <port name="v_f_out" direction="out" portIndex="11">
+          <varref name="v_reg_out" dtype_id="2"/>
+        </port>
+      </instance>
+      <instance name="pc" defName="program_counter" origName="pc">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="count_en" direction="in" portIndex="3">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h12" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="load_en" direction="in" portIndex="4">
+          <varref name="jump_taken" dtype_id="2"/>
+        </port>
+        <port name="load_data" direction="in" portIndex="5">
+          <concat dtype_id="1">
+            <varref name="prh_out" dtype_id="3"/>
+            <varref name="prl_out" dtype_id="3"/>
+          </concat>
+        </port>
+        <port name="paddr" direction="out" portIndex="6">
+          <varref name="pc_addr" dtype_id="1"/>
+        </port>
+      </instance>
+      <instance name="instruction_decoder" defName="control_decoder" origName="instruction_decoder">
+        <port name="instr_in" direction="in" portIndex="1">
+          <varref name="exec_instr" dtype_id="3"/>
+        </port>
+        <port name="ctrl_pkg_out" direction="out" portIndex="2">
+          <varref name="control_pins" dtype_id="5"/>
+        </port>
+        <port name="jmp_sel" direction="out" portIndex="3">
+          <varref name="jmp_select" dtype_id="4"/>
+        </port>
+        <port name="reg_a_we" direction="out" portIndex="4">
+          <varref name="reg_a_we" dtype_id="2"/>
+        </port>
+        <port name="reg_b_we" direction="out" portIndex="5">
+          <varref name="reg_b_we" dtype_id="2"/>
+        </port>
+        <port name="reg_d_we" direction="out" portIndex="6">
+          <varref name="reg_d_we" dtype_id="2"/>
+        </port>
+        <port name="marl_we" direction="out" portIndex="7">
+          <varref name="marl_we" dtype_id="2"/>
+        </port>
+        <port name="marh_we" direction="out" portIndex="8">
+          <varref name="marh_we" dtype_id="2"/>
+        </port>
+        <port name="prl_we" direction="out" portIndex="9">
+          <varref name="prl_we" dtype_id="2"/>
+        </port>
+        <port name="prh_we" direction="out" portIndex="10">
+          <varref name="prh_we" dtype_id="2"/>
+        </port>
+        <port name="mem_we" direction="out" portIndex="11">
+          <varref name="mem_we" dtype_id="2"/>
+        </port>
+        <port name="acc_we" direction="out" portIndex="12">
+          <varref name="acc_we" dtype_id="2"/>
+        </port>
+      </instance>
+      <instance name="alu_i" defName="alu" origName="alu_i">
+        <port name="a" direction="in" portIndex="1">
+          <varref name="reg_d_out" dtype_id="3"/>
+        </port>
+        <port name="b" direction="in" portIndex="2">
+          <varref name="bus" dtype_id="3"/>
+        </port>
+        <port name="ops" direction="in" portIndex="3">
+          <sel dtype_id="8">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h14" dtype_id="6"/>
+            <const name="32&apos;h2" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="negative" direction="in" portIndex="4">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h13" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="c_in" direction="in" portIndex="5">
+          <varref name="alu_carry_in" dtype_id="2"/>
+        </port>
+        <port name="result" direction="out" portIndex="6">
+          <varref name="alu_out" dtype_id="3"/>
+        </port>
+        <port name="zero_flag" direction="out" portIndex="7">
+          <varref name="zero_flag" dtype_id="2"/>
+        </port>
+        <port name="negative_flag" direction="out" portIndex="8">
+          <varref name="negative_flag" dtype_id="2"/>
+        </port>
+        <port name="carry_flag" direction="out" portIndex="9">
+          <varref name="carry_flag" dtype_id="2"/>
+        </port>
+        <port name="overflow_flag" direction="out" portIndex="10">
+          <varref name="overflow_flag" dtype_id="2"/>
+        </port>
+      </instance>
+      <instance name="jump_decoder" defName="jump_logic" origName="jump_decoder">
+        <port name="jmp_en" direction="in" portIndex="1">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h11" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="jgt" direction="in" portIndex="2">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h17" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </port>
+        <port name="zero_flag" direction="in" portIndex="3">
+          <varref name="z_reg_out" dtype_id="2"/>
+        </port>
+        <port name="negative_flag" direction="in" portIndex="4">
+          <varref name="n_reg_out" dtype_id="2"/>
+        </port>
+        <port name="overflow_flag" direction="in" portIndex="5">
+          <varref name="v_reg_out" dtype_id="2"/>
+        </port>
+        <port name="carry_flag" direction="in" portIndex="6">
+          <varref name="c_reg_out" dtype_id="2"/>
+        </port>
+        <port name="jmp_cond" direction="in" portIndex="7">
+          <varref name="jmp_select" dtype_id="4"/>
+        </port>
+        <port name="jmp_taken" direction="out" portIndex="8">
+          <varref name="jump_taken" dtype_id="2"/>
+        </port>
+      </instance>
+      <var name="__VdfgTmp_hed604daa__0" dtype_id="9" vartype="bit" origName="__VdfgTmp_hed604daa__0"/>
+      <var name="__VdfgTmp_hed6c2c1f__0" dtype_id="10" vartype="bit" origName="__VdfgTmp_hed6c2c1f__0"/>
+      <var name="__VdfgTmp_h1814ef32__0" dtype_id="9" vartype="bit" origName="__VdfgTmp_h1814ef32__0"/>
+      <var name="__VdfgTmp_he69651eb__0" dtype_id="10" vartype="bit" origName="__VdfgTmp_he69651eb__0"/>
+      <contassign dtype_id="1">
+        <varref name="pc_addr" dtype_id="1"/>
+        <varref name="pc_out" dtype_id="1"/>
+      </contassign>
+      <contassign dtype_id="1">
+        <cond dtype_id="1">
+          <varref name="__VdfgTmp_hed604daa__0" dtype_id="9"/>
+          <sub dtype_id="1">
+            <varref name="sp_out" dtype_id="1"/>
+            <extend dtype_id="1" width="16" widthminv="1">
+              <sel dtype_id="2">
+                <varref name="control_pins" dtype_id="5"/>
+                <const name="32&apos;h6" dtype_id="6"/>
+                <const name="32&apos;h1" dtype_id="6"/>
+              </sel>
+            </extend>
+          </sub>
+          <concat dtype_id="1">
+            <varref name="marh_out" dtype_id="3"/>
+            <varref name="marl_out" dtype_id="3"/>
+          </concat>
+        </cond>
+        <varref name="mem_addr" dtype_id="1"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <varref name="__VdfgTmp_hed604daa__0" dtype_id="9"/>
+          <cond dtype_id="3">
+            <and dtype_id="2">
+              <varref name="is_push_instr" dtype_id="2"/>
+              <eq dtype_id="2">
+                <const name="3&apos;h4" dtype_id="4"/>
+                <varref name="__VdfgTmp_hed6c2c1f__0" dtype_id="10"/>
+              </eq>
+            </and>
+            <varref name="marh_out" dtype_id="3"/>
+            <cond dtype_id="3">
+              <and dtype_id="2">
+                <varref name="is_push_instr" dtype_id="2"/>
+                <varref name="__VdfgTmp_h1814ef32__0" dtype_id="9"/>
+              </and>
+              <varref name="marl_out" dtype_id="3"/>
+              <varref name="bus" dtype_id="3"/>
+            </cond>
+          </cond>
+          <varref name="bus" dtype_id="3"/>
+        </cond>
+        <varref name="mem_wdata" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <and dtype_id="2">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+          <and dtype_id="2">
+            <not dtype_id="2">
+              <varref name="is_push_instr" dtype_id="2"/>
+            </not>
+            <varref name="__VdfgTmp_h1814ef32__0" dtype_id="9"/>
+          </and>
+        </and>
+        <varref name="mem_ren" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h0" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+          <extend dtype_id="3" width="8" widthminv="5">
+            <sel dtype_id="11">
+              <varref name="inst_q" dtype_id="3"/>
+              <const name="32&apos;h0" dtype_id="6"/>
+              <const name="32&apos;h5" dtype_id="6"/>
+            </sel>
+          </extend>
+          <cond dtype_id="3">
+            <sel dtype_id="2">
+              <varref name="control_pins" dtype_id="5"/>
+              <const name="32&apos;h8" dtype_id="6"/>
+              <const name="32&apos;h1" dtype_id="6"/>
+            </sel>
+            <extend dtype_id="3" width="8" widthminv="3">
+              <varref name="__VdfgTmp_he69651eb__0" dtype_id="10"/>
+            </extend>
+            <cond dtype_id="3">
+              <sel dtype_id="2">
+                <varref name="control_pins" dtype_id="5"/>
+                <const name="32&apos;h7" dtype_id="6"/>
+                <const name="32&apos;h1" dtype_id="6"/>
+              </sel>
+              <cond dtype_id="3">
+                <eq dtype_id="2">
+                  <const name="3&apos;h1" dtype_id="4"/>
+                  <sel dtype_id="4">
+                    <varref name="control_pins" dtype_id="5"/>
+                    <const name="32&apos;ha" dtype_id="6"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                </eq>
+                <concat dtype_id="3">
+                  <varref name="__VdfgTmp_he69651eb__0" dtype_id="10"/>
+                  <sel dtype_id="11">
+                    <varref name="reg_d_out" dtype_id="3"/>
+                    <const name="32&apos;h0" dtype_id="6"/>
+                    <const name="32&apos;h5" dtype_id="6"/>
+                  </sel>
+                </concat>
+                <concat dtype_id="3">
+                  <varref name="__VdfgTmp_he69651eb__0" dtype_id="10"/>
+                  <sel dtype_id="11">
+                    <varref name="reg_a_out" dtype_id="3"/>
+                    <const name="32&apos;h0" dtype_id="6"/>
+                    <const name="32&apos;h5" dtype_id="6"/>
+                  </sel>
+                </concat>
+              </cond>
+              <varref name="bus_sel_out" dtype_id="3"/>
+            </cond>
+          </cond>
+        </cond>
+        <varref name="bus" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <varref name="flush_next_instr" dtype_id="2"/>
+          <const name="8&apos;h0" dtype_id="3"/>
+          <varref name="inst_q" dtype_id="3"/>
+        </cond>
+        <varref name="exec_instr" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <cond dtype_id="2">
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h10" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+          <varref name="c_reg_out" dtype_id="2"/>
+          <sel dtype_id="2">
+            <varref name="control_pins" dtype_id="5"/>
+            <const name="32&apos;h13" dtype_id="6"/>
+            <const name="32&apos;h1" dtype_id="6"/>
+          </sel>
+        </cond>
+        <varref name="alu_carry_in" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="9">
+        <sel dtype_id="2">
+          <varref name="control_pins" dtype_id="5"/>
+          <const name="32&apos;h5" dtype_id="6"/>
+          <const name="32&apos;h1" dtype_id="6"/>
+        </sel>
+        <varref name="__VdfgTmp_hed604daa__0" dtype_id="9"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <eq dtype_id="2">
+          <const name="5&apos;h4" dtype_id="11"/>
+          <cond dtype_id="11">
+            <varref name="flush_next_instr" dtype_id="2"/>
+            <const name="5&apos;h0" dtype_id="11"/>
+            <sel dtype_id="11">
+              <varref name="inst_q" dtype_id="3"/>
+              <const name="32&apos;h3" dtype_id="6"/>
+              <const name="32&apos;h5" dtype_id="6"/>
+            </sel>
+          </cond>
+        </eq>
+        <varref name="is_push_instr" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="10">
+        <sel dtype_id="4">
+          <varref name="control_pins" dtype_id="5"/>
+          <const name="32&apos;h2" dtype_id="6"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+        </sel>
+        <varref name="__VdfgTmp_hed6c2c1f__0" dtype_id="10"/>
+      </contassign>
+      <contassign dtype_id="9">
+        <eq dtype_id="2">
+          <const name="3&apos;h7" dtype_id="4"/>
+          <varref name="__VdfgTmp_hed6c2c1f__0" dtype_id="10"/>
+        </eq>
+        <varref name="__VdfgTmp_h1814ef32__0" dtype_id="9"/>
+      </contassign>
+      <contassign dtype_id="10">
+        <sel dtype_id="4">
+          <varref name="inst_q" dtype_id="3"/>
+          <const name="32&apos;h0" dtype_id="6"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+        </sel>
+        <varref name="__VdfgTmp_he69651eb__0" dtype_id="10"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <varref name="mem_we" dtype_id="2"/>
+        <varref name="mem_wen" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <sel dtype_id="3">
+          <varref name="lr_out" dtype_id="1"/>
+          <const name="32&apos;h0" dtype_id="6"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+        </sel>
+        <varref name="lrl_out" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <sel dtype_id="3">
+          <varref name="lr_out" dtype_id="1"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+        </sel>
+        <varref name="lrh_out" dtype_id="3"/>
+      </contassign>
+    </module>
+    <module name="alu" origName="alu">
+      <var name="a" dtype_id="3" dir="input" pinIndex="1" vartype="logic" origName="a"/>
+      <var name="b" dtype_id="3" dir="input" pinIndex="2" vartype="logic" origName="b"/>
+      <var name="ops" dtype_id="8" dir="input" pinIndex="3" vartype="logic" origName="ops"/>
+      <var name="negative" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="negative"/>
+      <var name="c_in" dtype_id="2" dir="input" pinIndex="5" vartype="logic" origName="c_in"/>
+      <var name="result" dtype_id="3" dir="output" pinIndex="6" vartype="logic" origName="result"/>
+      <var name="zero_flag" dtype_id="2" dir="output" pinIndex="7" vartype="logic" origName="zero_flag"/>
+      <var name="negative_flag" dtype_id="2" dir="output" pinIndex="8" vartype="logic" origName="negative_flag"/>
+      <var name="carry_flag" dtype_id="2" dir="output" pinIndex="9" vartype="logic" origName="carry_flag"/>
+      <var name="overflow_flag" dtype_id="2" dir="output" pinIndex="10" vartype="logic" origName="overflow_flag"/>
+      <var name="sum" dtype_id="3" vartype="logic" origName="sum"/>
+      <var name="carry_out" dtype_id="2" vartype="logic" origName="carry_out"/>
+      <var name="overflow_out" dtype_id="2" vartype="logic" origName="overflow_out"/>
+      <var name="arith_tmp" dtype_id="12" vartype="logic" origName="arith_tmp"/>
+      <var name="add_operand" dtype_id="3" vartype="logic" origName="add_operand"/>
+      <var name="sub_operand" dtype_id="3" vartype="logic" origName="sub_operand"/>
+      <always>
+        <begin>
+          <assign dtype_id="3">
+            <const name="8&apos;h0" dtype_id="3"/>
+            <varref name="sum" dtype_id="3"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="carry_out" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="overflow_out" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="12">
+            <const name="9&apos;h0" dtype_id="12"/>
+            <varref name="arith_tmp" dtype_id="12"/>
+          </assign>
+          <assign dtype_id="3">
+            <add dtype_id="3">
+              <varref name="b" dtype_id="3"/>
+              <extend dtype_id="3" width="8" widthminv="1">
+                <varref name="c_in" dtype_id="2"/>
+              </extend>
+            </add>
+            <varref name="add_operand" dtype_id="3"/>
+          </assign>
+          <assign dtype_id="3">
+            <add dtype_id="3">
+              <varref name="b" dtype_id="3"/>
+              <extend dtype_id="3" width="8" widthminv="1">
+                <not dtype_id="2">
+                  <varref name="c_in" dtype_id="2"/>
+                </not>
+              </extend>
+            </add>
+            <varref name="sub_operand" dtype_id="3"/>
+          </assign>
+          <case>
+            <varref name="ops" dtype_id="8"/>
+            <caseitem>
+              <const name="2&apos;h0" dtype_id="8"/>
+              <if>
+                <varref name="negative" dtype_id="2"/>
+                <begin>
+                  <begin>
+                    <assign dtype_id="12">
+                      <sub dtype_id="12">
+                        <sub dtype_id="12">
+                          <extend dtype_id="12" width="9" widthminv="8">
+                            <varref name="a" dtype_id="3"/>
+                          </extend>
+                          <extend dtype_id="12" width="9" widthminv="8">
+                            <varref name="b" dtype_id="3"/>
+                          </extend>
+                        </sub>
+                        <extend dtype_id="12" width="9" widthminv="1">
+                          <not dtype_id="2">
+                            <varref name="c_in" dtype_id="2"/>
+                          </not>
+                        </extend>
+                      </sub>
+                      <varref name="arith_tmp" dtype_id="12"/>
+                    </assign>
+                    <assign dtype_id="2">
+                      <not dtype_id="2">
+                        <sel dtype_id="2">
+                          <varref name="arith_tmp" dtype_id="12"/>
+                          <const name="4&apos;h8" dtype_id="13"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </not>
+                      <varref name="carry_out" dtype_id="2"/>
+                    </assign>
+                    <assign dtype_id="3">
+                      <sel dtype_id="3">
+                        <varref name="arith_tmp" dtype_id="12"/>
+                        <const name="4&apos;h0" dtype_id="13"/>
+                        <const name="32&apos;h8" dtype_id="6"/>
+                      </sel>
+                      <varref name="sum" dtype_id="3"/>
+                    </assign>
+                    <assign dtype_id="2">
+                      <and dtype_id="2">
+                        <xor dtype_id="2">
+                          <sel dtype_id="2">
+                            <varref name="a" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                          <sel dtype_id="2">
+                            <varref name="sub_operand" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                        </xor>
+                        <xor dtype_id="2">
+                          <sel dtype_id="2">
+                            <varref name="a" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                          <sel dtype_id="2">
+                            <varref name="sum" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                        </xor>
+                      </and>
+                      <varref name="overflow_out" dtype_id="2"/>
+                    </assign>
+                  </begin>
+                </begin>
+                <begin>
+                  <begin>
+                    <assign dtype_id="12">
+                      <add dtype_id="12">
+                        <add dtype_id="12">
+                          <extend dtype_id="12" width="9" widthminv="8">
+                            <varref name="a" dtype_id="3"/>
+                          </extend>
+                          <extend dtype_id="12" width="9" widthminv="8">
+                            <varref name="b" dtype_id="3"/>
+                          </extend>
+                        </add>
+                        <extend dtype_id="12" width="9" widthminv="1">
+                          <varref name="c_in" dtype_id="2"/>
+                        </extend>
+                      </add>
+                      <varref name="arith_tmp" dtype_id="12"/>
+                    </assign>
+                    <assign dtype_id="2">
+                      <sel dtype_id="2">
+                        <varref name="arith_tmp" dtype_id="12"/>
+                        <const name="4&apos;h8" dtype_id="13"/>
+                        <const name="32&apos;h1" dtype_id="6"/>
+                      </sel>
+                      <varref name="carry_out" dtype_id="2"/>
+                    </assign>
+                    <assign dtype_id="3">
+                      <sel dtype_id="3">
+                        <varref name="arith_tmp" dtype_id="12"/>
+                        <const name="4&apos;h0" dtype_id="13"/>
+                        <const name="32&apos;h8" dtype_id="6"/>
+                      </sel>
+                      <varref name="sum" dtype_id="3"/>
+                    </assign>
+                    <assign dtype_id="2">
+                      <and dtype_id="2">
+                        <not dtype_id="2">
+                          <xor dtype_id="2">
+                            <sel dtype_id="2">
+                              <varref name="a" dtype_id="3"/>
+                              <const name="3&apos;h7" dtype_id="7"/>
+                              <const name="32&apos;h1" dtype_id="6"/>
+                            </sel>
+                            <sel dtype_id="2">
+                              <varref name="add_operand" dtype_id="3"/>
+                              <const name="3&apos;h7" dtype_id="7"/>
+                              <const name="32&apos;h1" dtype_id="6"/>
+                            </sel>
+                          </xor>
+                        </not>
+                        <xor dtype_id="2">
+                          <sel dtype_id="2">
+                            <varref name="a" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                          <sel dtype_id="2">
+                            <varref name="sum" dtype_id="3"/>
+                            <const name="3&apos;h7" dtype_id="7"/>
+                            <const name="32&apos;h1" dtype_id="6"/>
+                          </sel>
+                        </xor>
+                      </and>
+                      <varref name="overflow_out" dtype_id="2"/>
+                    </assign>
+                  </begin>
+                </begin>
+              </if>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h1" dtype_id="8"/>
+              <assign dtype_id="3">
+                <and dtype_id="3">
+                  <varref name="a" dtype_id="3"/>
+                  <varref name="b" dtype_id="3"/>
+                </and>
+                <varref name="sum" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h2" dtype_id="8"/>
+              <assign dtype_id="3">
+                <xor dtype_id="3">
+                  <varref name="a" dtype_id="3"/>
+                  <varref name="b" dtype_id="3"/>
+                </xor>
+                <varref name="sum" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h3" dtype_id="8"/>
+              <assign dtype_id="3">
+                <not dtype_id="3">
+                  <varref name="b" dtype_id="3"/>
+                </not>
+                <varref name="sum" dtype_id="3"/>
+              </assign>
+            </caseitem>
+          </case>
+        </begin>
+      </always>
+      <contassign dtype_id="3">
+        <varref name="sum" dtype_id="3"/>
+        <varref name="result" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <eq dtype_id="2">
+          <const name="8&apos;h0" dtype_id="3"/>
+          <varref name="sum" dtype_id="3"/>
+        </eq>
+        <varref name="zero_flag" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <sel dtype_id="2">
+          <varref name="sum" dtype_id="3"/>
+          <const name="32&apos;h7" dtype_id="6"/>
+          <const name="32&apos;h1" dtype_id="6"/>
+        </sel>
+        <varref name="negative_flag" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <varref name="carry_out" dtype_id="2"/>
+        <varref name="carry_flag" dtype_id="2"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <varref name="overflow_out" dtype_id="2"/>
+        <varref name="overflow_flag" dtype_id="2"/>
+      </contassign>
+    </module>
+    <module name="reg_a" origName="reg_a">
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="smsbra" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="smsbra"/>
+      <var name="d" dtype_id="3" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="3" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="data_in" dtype_id="3" vartype="logic" origName="data_in"/>
+      <always>
+        <begin>
+          <assign dtype_id="3">
+            <cond dtype_id="3">
+              <varref name="smsbra" dtype_id="2"/>
+              <or dtype_id="3">
+                <const name="8&apos;h80" dtype_id="3"/>
+                <varref name="out" dtype_id="3"/>
+              </or>
+              <varref name="d" dtype_id="3"/>
+            </cond>
+            <varref name="data_in" dtype_id="3"/>
+          </assign>
+        </begin>
+      </always>
+      <instance name="ra_cell" defName="reg_cell__Rz1" origName="ra_cell">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <or dtype_id="2">
+            <varref name="we" dtype_id="2"/>
+            <varref name="smsbra" dtype_id="2"/>
+          </or>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="data_in" dtype_id="3"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="out" dtype_id="3"/>
+        </port>
+      </instance>
+    </module>
+    <module name="reg_marl" origName="reg_marl">
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="marl_we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="marl_we"/>
+      <var name="marh_we" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="marh_we"/>
+      <var name="inc" dtype_id="2" dir="input" pinIndex="5" vartype="logic" origName="inc"/>
+      <var name="inc_dec_sel" dtype_id="2" dir="input" pinIndex="6" vartype="logic" origName="inc_dec_sel"/>
+      <var name="inc_by_two" dtype_id="2" dir="input" pinIndex="7" vartype="logic" origName="inc_by_two"/>
+      <var name="d" dtype_id="3" dir="input" pinIndex="8" vartype="logic" origName="d"/>
+      <var name="marl_out" dtype_id="3" dir="output" pinIndex="9" vartype="logic" origName="marl_out"/>
+      <var name="marh_out" dtype_id="3" dir="output" pinIndex="10" vartype="logic" origName="marh_out"/>
+      <var name="mar_q" dtype_id="1" vartype="logic" origName="mar_q"/>
+      <var name="mar_d" dtype_id="1" vartype="logic" origName="mar_d"/>
+      <var name="mar_step" dtype_id="1" vartype="logic" origName="mar_step"/>
+      <always>
+        <begin>
+          <assign dtype_id="1">
+            <varref name="mar_q" dtype_id="1"/>
+            <varref name="mar_d" dtype_id="1"/>
+          </assign>
+          <if>
+            <varref name="inc" dtype_id="2"/>
+            <begin>
+              <begin>
+                <assign dtype_id="1">
+                  <cond dtype_id="1">
+                    <varref name="inc_dec_sel" dtype_id="2"/>
+                    <sub dtype_id="1">
+                      <varref name="mar_q" dtype_id="1"/>
+                      <varref name="mar_step" dtype_id="1"/>
+                    </sub>
+                    <add dtype_id="1">
+                      <varref name="mar_q" dtype_id="1"/>
+                      <varref name="mar_step" dtype_id="1"/>
+                    </add>
+                  </cond>
+                  <varref name="mar_d" dtype_id="1"/>
+                </assign>
+              </begin>
+            </begin>
+            <begin>
+              <begin>
+                <if>
+                  <varref name="marl_we" dtype_id="2"/>
+                  <begin>
+                    <assign dtype_id="3">
+                      <varref name="d" dtype_id="3"/>
+                      <sel dtype_id="3">
+                        <varref name="mar_d" dtype_id="1"/>
+                        <const name="4&apos;h0" dtype_id="13"/>
+                        <const name="32&apos;h8" dtype_id="6"/>
+                      </sel>
+                    </assign>
+                  </begin>
+                </if>
+                <if>
+                  <varref name="marh_we" dtype_id="2"/>
+                  <begin>
+                    <assign dtype_id="3">
+                      <varref name="d" dtype_id="3"/>
+                      <sel dtype_id="3">
+                        <varref name="mar_d" dtype_id="1"/>
+                        <const name="4&apos;h8" dtype_id="13"/>
+                        <const name="32&apos;h8" dtype_id="6"/>
+                      </sel>
+                    </assign>
+                  </begin>
+                </if>
+              </begin>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <instance name="mar_cell" defName="reg_cell__W10_Rz2" origName="mar_cell">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <or dtype_id="2">
+            <or dtype_id="2">
+              <varref name="marl_we" dtype_id="2"/>
+              <varref name="marh_we" dtype_id="2"/>
+            </or>
+            <varref name="inc" dtype_id="2"/>
+          </or>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="mar_d" dtype_id="1"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="mar_q" dtype_id="1"/>
+        </port>
+      </instance>
+      <contassign dtype_id="1">
+        <cond dtype_id="1">
+          <varref name="inc_by_two" dtype_id="2"/>
+          <const name="16&apos;h2" dtype_id="1"/>
+          <const name="16&apos;h1" dtype_id="1"/>
+        </cond>
+        <varref name="mar_step" dtype_id="1"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <sel dtype_id="3">
+          <varref name="mar_q" dtype_id="1"/>
+          <const name="32&apos;h0" dtype_id="6"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+        </sel>
+        <varref name="marl_out" dtype_id="3"/>
+      </contassign>
+      <contassign dtype_id="3">
+        <sel dtype_id="3">
+          <varref name="mar_q" dtype_id="1"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+          <const name="32&apos;h8" dtype_id="6"/>
+        </sel>
+        <varref name="marh_out" dtype_id="3"/>
+      </contassign>
+    </module>
+    <module name="stack_pointer" origName="stack_pointer">
+      <var name="RESET_VALUE" dtype_id="1" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="16&apos;h0" dtype_id="1"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="update_en" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="update_en"/>
+      <var name="inc_dec_sel" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="inc_dec_sel"/>
+      <var name="out" dtype_id="1" dir="output" pinIndex="5" vartype="logic" origName="out"/>
+      <var name="next_sp" dtype_id="1" vartype="logic" origName="next_sp"/>
+      <always>
+        <begin>
+          <assign dtype_id="1">
+            <cond dtype_id="1">
+              <varref name="inc_dec_sel" dtype_id="2"/>
+              <sub dtype_id="1">
+                <varref name="out" dtype_id="1"/>
+                <const name="16&apos;h1" dtype_id="1"/>
+              </sub>
+              <add dtype_id="1">
+                <const name="16&apos;h1" dtype_id="1"/>
+                <varref name="out" dtype_id="1"/>
+              </add>
+            </cond>
+            <varref name="next_sp" dtype_id="1"/>
+          </assign>
+        </begin>
+      </always>
+      <instance name="sp_reg" defName="reg_cell__W10_Rz2" origName="sp_reg">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="update_en" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="next_sp" dtype_id="1"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="out" dtype_id="1"/>
+        </port>
+      </instance>
+    </module>
+    <module name="flag_reg" origName="flag_reg">
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="z_f_in" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="z_f_in"/>
+      <var name="n_f_in" dtype_id="2" dir="input" pinIndex="5" vartype="logic" origName="n_f_in"/>
+      <var name="c_f_in" dtype_id="2" dir="input" pinIndex="6" vartype="logic" origName="c_f_in"/>
+      <var name="v_f_in" dtype_id="2" dir="input" pinIndex="7" vartype="logic" origName="v_f_in"/>
+      <var name="z_f_out" dtype_id="2" dir="output" pinIndex="8" vartype="logic" origName="z_f_out"/>
+      <var name="n_f_out" dtype_id="2" dir="output" pinIndex="9" vartype="logic" origName="n_f_out"/>
+      <var name="c_f_out" dtype_id="2" dir="output" pinIndex="10" vartype="logic" origName="c_f_out"/>
+      <var name="v_f_out" dtype_id="2" dir="output" pinIndex="11" vartype="logic" origName="v_f_out"/>
+      <instance name="flag_register" defName="reg_cell__W4" origName="flag_register">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <varref name="we" dtype_id="2"/>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <concat dtype_id="14">
+            <varref name="z_f_in" dtype_id="2"/>
+            <concat dtype_id="4">
+              <varref name="n_f_in" dtype_id="2"/>
+              <concat dtype_id="8">
+                <varref name="c_f_in" dtype_id="2"/>
+                <varref name="v_f_in" dtype_id="2"/>
+              </concat>
+            </concat>
+          </concat>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <concat dtype_id="14">
+            <varref name="z_f_out" dtype_id="2"/>
+            <concat dtype_id="4">
+              <varref name="n_f_out" dtype_id="2"/>
+              <concat dtype_id="8">
+                <varref name="c_f_out" dtype_id="2"/>
+                <varref name="v_f_out" dtype_id="2"/>
+              </concat>
+            </concat>
+          </concat>
+        </port>
+      </instance>
+    </module>
+    <module name="program_counter" origName="program_counter">
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="count_en" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="count_en"/>
+      <var name="load_en" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="load_en"/>
+      <var name="load_data" dtype_id="1" dir="input" pinIndex="5" vartype="logic" origName="load_data"/>
+      <var name="paddr" dtype_id="1" dir="output" pinIndex="6" vartype="logic" origName="paddr"/>
+      <var name="pc_q" dtype_id="1" vartype="logic" origName="pc_q"/>
+      <var name="pc_next" dtype_id="1" vartype="logic" origName="pc_next"/>
+      <always>
+        <begin>
+          <assign dtype_id="1">
+            <varref name="pc_q" dtype_id="1"/>
+            <varref name="pc_next" dtype_id="1"/>
+          </assign>
+          <if>
+            <varref name="load_en" dtype_id="2"/>
+            <begin>
+              <assign dtype_id="1">
+                <varref name="load_data" dtype_id="1"/>
+                <varref name="pc_next" dtype_id="1"/>
+              </assign>
+            </begin>
+            <begin>
+              <if>
+                <varref name="count_en" dtype_id="2"/>
+                <begin>
+                  <assign dtype_id="1">
+                    <add dtype_id="1">
+                      <const name="16&apos;h1" dtype_id="1"/>
+                      <varref name="pc_next" dtype_id="1"/>
+                    </add>
+                    <varref name="pc_next" dtype_id="1"/>
+                  </assign>
+                </begin>
+              </if>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <instance name="program_reg" defName="reg_cell__W10_Rz2" origName="program_reg">
+        <port name="clk" direction="in" portIndex="1">
+          <varref name="clk" dtype_id="2"/>
+        </port>
+        <port name="rst_n" direction="in" portIndex="2">
+          <varref name="rst_n" dtype_id="2"/>
+        </port>
+        <port name="we" direction="in" portIndex="3">
+          <or dtype_id="2">
+            <varref name="load_en" dtype_id="2"/>
+            <varref name="count_en" dtype_id="2"/>
+          </or>
+        </port>
+        <port name="oe" direction="in" portIndex="4">
+          <const name="1&apos;h1" dtype_id="2"/>
+        </port>
+        <port name="d" direction="in" portIndex="5">
+          <varref name="pc_next" dtype_id="1"/>
+        </port>
+        <port name="out" direction="out" portIndex="6">
+          <varref name="pc_q" dtype_id="1"/>
+        </port>
+      </instance>
+      <contassign dtype_id="1">
+        <varref name="pc_q" dtype_id="1"/>
+        <varref name="paddr" dtype_id="1"/>
+      </contassign>
+    </module>
+    <module name="bus_selector" origName="bus_selector">
+      <var name="sel" dtype_id="4" dir="input" pinIndex="1" vartype="logic" origName="sel"/>
+      <var name="out_en" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="out_en"/>
+      <var name="a" dtype_id="3" dir="input" pinIndex="3" vartype="logic" origName="a"/>
+      <var name="d" dtype_id="3" dir="input" pinIndex="4" vartype="logic" origName="d"/>
+      <var name="b" dtype_id="3" dir="input" pinIndex="5" vartype="logic" origName="b"/>
+      <var name="acc" dtype_id="3" dir="input" pinIndex="6" vartype="logic" origName="acc"/>
+      <var name="lrl" dtype_id="3" dir="input" pinIndex="7" vartype="logic" origName="lrl"/>
+      <var name="lrh" dtype_id="3" dir="input" pinIndex="8" vartype="logic" origName="lrh"/>
+      <var name="m" dtype_id="3" dir="input" pinIndex="9" vartype="logic" origName="m"/>
+      <var name="out" dtype_id="3" dir="output" pinIndex="10" vartype="logic" origName="out"/>
+      <var name="out_sel" dtype_id="3" vartype="logic" origName="out_sel"/>
+      <always>
+        <begin>
+          <case>
+            <varref name="sel" dtype_id="4"/>
+            <caseitem>
+              <const name="3&apos;h0" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="a" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h1" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="d" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h2" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="b" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h3" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="acc" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h4" dtype_id="4"/>
+              <assign dtype_id="3">
+                <const name="8&apos;h0" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h5" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="lrl" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h6" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="lrh" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <const name="3&apos;h7" dtype_id="4"/>
+              <assign dtype_id="3">
+                <varref name="m" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+            <caseitem>
+              <assign dtype_id="3">
+                <const name="8&apos;h0" dtype_id="3"/>
+                <varref name="out_sel" dtype_id="3"/>
+              </assign>
+            </caseitem>
+          </case>
+        </begin>
+      </always>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <varref name="out_en" dtype_id="2"/>
+          <varref name="out_sel" dtype_id="3"/>
+          <const name="8&apos;h0" dtype_id="3"/>
+        </cond>
+        <varref name="out" dtype_id="3"/>
+      </contassign>
+    </module>
+    <module name="jump_logic" origName="jump_logic">
+      <var name="jmp_en" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="jmp_en"/>
+      <var name="jgt" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="jgt"/>
+      <var name="zero_flag" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="zero_flag"/>
+      <var name="negative_flag" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="negative_flag"/>
+      <var name="overflow_flag" dtype_id="2" dir="input" pinIndex="5" vartype="logic" origName="overflow_flag"/>
+      <var name="carry_flag" dtype_id="2" dir="input" pinIndex="6" vartype="logic" origName="carry_flag"/>
+      <var name="jmp_cond" dtype_id="4" dir="input" pinIndex="7" vartype="logic" origName="jmp_cond"/>
+      <var name="jmp_taken" dtype_id="2" dir="output" pinIndex="8" vartype="logic" origName="jmp_taken"/>
+      <always>
+        <begin>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="jmp_taken" dtype_id="2"/>
+          </assign>
+          <if>
+            <varref name="jmp_en" dtype_id="2"/>
+            <begin>
+              <begin>
+                <if>
+                  <varref name="jgt" dtype_id="2"/>
+                  <begin>
+                    <begin>
+                      <assign dtype_id="2">
+                        <and dtype_id="2">
+                          <not dtype_id="2">
+                            <varref name="zero_flag" dtype_id="2"/>
+                          </not>
+                          <not dtype_id="2">
+                            <xor dtype_id="2">
+                              <varref name="negative_flag" dtype_id="2"/>
+                              <varref name="overflow_flag" dtype_id="2"/>
+                            </xor>
+                          </not>
+                        </and>
+                        <varref name="jmp_taken" dtype_id="2"/>
+                      </assign>
+                    </begin>
+                  </begin>
+                  <begin>
+                    <begin>
+                      <case>
+                        <varref name="jmp_cond" dtype_id="4"/>
+                        <caseitem>
+                          <const name="3&apos;h0" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <varref name="zero_flag" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h1" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <not dtype_id="2">
+                              <varref name="zero_flag" dtype_id="2"/>
+                            </not>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h2" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <varref name="carry_flag" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h3" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <not dtype_id="2">
+                              <varref name="carry_flag" dtype_id="2"/>
+                            </not>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h4" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <varref name="negative_flag" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h5" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <varref name="overflow_flag" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h6" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <xor dtype_id="2">
+                              <varref name="negative_flag" dtype_id="2"/>
+                              <varref name="overflow_flag" dtype_id="2"/>
+                            </xor>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h7" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <const name="1&apos;h1" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <assign dtype_id="2">
+                            <const name="1&apos;h0" dtype_id="2"/>
+                            <varref name="jmp_taken" dtype_id="2"/>
+                          </assign>
+                        </caseitem>
+                      </case>
+                    </begin>
+                  </begin>
+                </if>
+              </begin>
+            </begin>
+          </if>
+        </begin>
+      </always>
+    </module>
+    <package name="$unit" origName="__024unit"/>
+    <module name="control_decoder" origName="control_decoder">
+      <var name="instr_in" dtype_id="3" dir="input" pinIndex="1" vartype="logic" origName="instr_in"/>
+      <var name="ctrl_pkg_out" dtype_id="5" dir="output" pinIndex="2" vartype="ctrl_t" origName="ctrl_pkg_out"/>
+      <var name="jmp_sel" dtype_id="4" dir="output" pinIndex="3" vartype="logic" origName="jmp_sel"/>
+      <var name="reg_a_we" dtype_id="2" dir="output" pinIndex="4" vartype="logic" origName="reg_a_we"/>
+      <var name="reg_b_we" dtype_id="2" dir="output" pinIndex="5" vartype="logic" origName="reg_b_we"/>
+      <var name="reg_d_we" dtype_id="2" dir="output" pinIndex="6" vartype="logic" origName="reg_d_we"/>
+      <var name="marl_we" dtype_id="2" dir="output" pinIndex="7" vartype="logic" origName="marl_we"/>
+      <var name="marh_we" dtype_id="2" dir="output" pinIndex="8" vartype="logic" origName="marh_we"/>
+      <var name="prl_we" dtype_id="2" dir="output" pinIndex="9" vartype="logic" origName="prl_we"/>
+      <var name="prh_we" dtype_id="2" dir="output" pinIndex="10" vartype="logic" origName="prh_we"/>
+      <var name="mem_we" dtype_id="2" dir="output" pinIndex="11" vartype="logic" origName="mem_we"/>
+      <var name="acc_we" dtype_id="2" dir="output" pinIndex="12" vartype="logic" origName="acc_we"/>
+      <instance name="control_rom_i" defName="control_rom" origName="control_rom_i">
+        <port name="instr" direction="in" portIndex="1">
+          <varref name="instr_in" dtype_id="3"/>
+        </port>
+        <port name="ctrl" direction="out" portIndex="2">
+          <varref name="ctrl_pkg_out" dtype_id="5"/>
+        </port>
+      </instance>
+      <always>
+        <begin>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="reg_a_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="reg_d_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="reg_b_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="marl_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="marh_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="prl_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="prh_we" dtype_id="2"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h0" dtype_id="2"/>
+            <varref name="mem_we" dtype_id="2"/>
+          </assign>
+          <if>
+            <sel dtype_id="2">
+              <varref name="ctrl_pkg_out" dtype_id="5"/>
+              <const name="32&apos;he" dtype_id="6"/>
+              <const name="32&apos;h1" dtype_id="6"/>
+            </sel>
+            <begin>
+              <begin>
+                <case>
+                  <sel dtype_id="4">
+                    <varref name="ctrl_pkg_out" dtype_id="5"/>
+                    <const name="32&apos;ha" dtype_id="6"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                  <caseitem>
+                    <const name="3&apos;h0" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="reg_a_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h1" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="reg_d_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h2" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="reg_b_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h3" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="marl_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h4" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="marh_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h5" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="prl_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h6" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="prh_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h7" dtype_id="4"/>
+                    <assign dtype_id="2">
+                      <const name="1&apos;h1" dtype_id="2"/>
+                      <varref name="mem_we" dtype_id="2"/>
+                    </assign>
+                  </caseitem>
+                  <caseitem/>
+                </case>
+              </begin>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="4">
+        <sel dtype_id="4">
+          <varref name="instr_in" dtype_id="3"/>
+          <const name="32&apos;h0" dtype_id="6"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+        </sel>
+        <varref name="jmp_sel" dtype_id="4"/>
+      </contassign>
+      <contassign dtype_id="2">
+        <sel dtype_id="2">
+          <varref name="ctrl_pkg_out" dtype_id="5"/>
+          <const name="32&apos;hd" dtype_id="6"/>
+          <const name="32&apos;h1" dtype_id="6"/>
+        </sel>
+        <varref name="acc_we" dtype_id="2"/>
+      </contassign>
+    </module>
+    <package name="control_pkg" origName="control_pkg">
+      <typedef name="ctrl_t" dtype_id="5"/>
+      <var name="CTRL_W" dtype_id="15" vartype="int" origName="CTRL_W" localparam="true">
+        <const name="32&apos;h18" dtype_id="16"/>
+      </var>
+    </package>
+    <module name="reg_cell" origName="reg_cell">
+      <var name="W" dtype_id="15" vartype="int" origName="W" param="true">
+        <const name="32&apos;sh8" dtype_id="16"/>
+      </var>
+      <var name="RESET_VALUE" dtype_id="3" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="8&apos;h0" dtype_id="3"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="oe" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="oe"/>
+      <var name="d" dtype_id="3" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="3" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="reg_q" dtype_id="3" vartype="logic" origName="reg_q"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <if>
+            <varref name="rst_n" dtype_id="2"/>
+            <begin>
+              <if>
+                <varref name="we" dtype_id="2"/>
+                <begin>
+                  <assigndly dtype_id="3">
+                    <varref name="d" dtype_id="3"/>
+                    <varref name="reg_q" dtype_id="3"/>
+                  </assigndly>
+                </begin>
+              </if>
+            </begin>
+            <begin>
+              <assigndly dtype_id="3">
+                <const name="8&apos;h0" dtype_id="3"/>
+                <varref name="reg_q" dtype_id="3"/>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <varref name="oe" dtype_id="2"/>
+          <varref name="reg_q" dtype_id="3"/>
+          <const name="8&apos;h0" dtype_id="3"/>
+        </cond>
+        <varref name="out" dtype_id="3"/>
+      </contassign>
+    </module>
+    <module name="control_rom" origName="control_rom">
+      <var name="instr" dtype_id="3" dir="input" pinIndex="1" vartype="logic" origName="instr"/>
+      <var name="ctrl" dtype_id="5" dir="output" pinIndex="2" vartype="ctrl_t" origName="ctrl"/>
+      <var name="instr_main_sel" dtype_id="8" vartype="logic" origName="instr_main_sel"/>
+      <var name="arr_sel" dtype_id="4" vartype="logic" origName="arr_sel"/>
+      <var name="source_sel" dtype_id="4" vartype="logic" origName="source_sel"/>
+      <always>
+        <begin>
+          <assign dtype_id="5">
+            <const name="24&apos;h0" dtype_id="17"/>
+            <varref name="ctrl" dtype_id="5"/>
+          </assign>
+          <assign dtype_id="2">
+            <const name="1&apos;h1" dtype_id="2"/>
+            <sel dtype_id="2">
+              <varref name="ctrl" dtype_id="5"/>
+              <const name="32&apos;h12" dtype_id="6"/>
+              <const name="32&apos;h1" dtype_id="6"/>
+            </sel>
+          </assign>
+          <case>
+            <varref name="instr_main_sel" dtype_id="8"/>
+            <caseitem>
+              <const name="2&apos;h3" dtype_id="8"/>
+              <begin>
+                <assign dtype_id="2">
+                  <const name="1&apos;h1" dtype_id="2"/>
+                  <sel dtype_id="2">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;h0" dtype_id="6"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="2">
+                  <const name="1&apos;h1" dtype_id="2"/>
+                  <sel dtype_id="2">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;he" dtype_id="6"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="4">
+                  <cond dtype_id="4">
+                    <sel dtype_id="2">
+                      <varref name="instr" dtype_id="3"/>
+                      <const name="3&apos;h5" dtype_id="7"/>
+                      <const name="32&apos;h1" dtype_id="6"/>
+                    </sel>
+                    <const name="3&apos;h1" dtype_id="4"/>
+                    <const name="3&apos;h0" dtype_id="4"/>
+                  </cond>
+                  <sel dtype_id="4">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;ha" dtype_id="6"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                </assign>
+              </begin>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h2" dtype_id="8"/>
+              <begin>
+                <assign dtype_id="2">
+                  <const name="1&apos;h1" dtype_id="2"/>
+                  <sel dtype_id="2">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;he" dtype_id="6"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="2">
+                  <const name="1&apos;h1" dtype_id="2"/>
+                  <sel dtype_id="2">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="4">
+                  <sel dtype_id="4">
+                    <varref name="instr" dtype_id="3"/>
+                    <const name="3&apos;h3" dtype_id="7"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                  <sel dtype_id="4">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;ha" dtype_id="6"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="4">
+                  <varref name="source_sel" dtype_id="4"/>
+                  <sel dtype_id="4">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;h2" dtype_id="6"/>
+                    <const name="32&apos;h3" dtype_id="6"/>
+                  </sel>
+                </assign>
+              </begin>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h1" dtype_id="8"/>
+              <begin>
+                <assign dtype_id="2">
+                  <const name="1&apos;h1" dtype_id="2"/>
+                  <sel dtype_id="2">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;h9" dtype_id="6"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <assign dtype_id="14">
+                  <varref name="__VdfgExtracted_hc0cec38a__0" dtype_id="14"/>
+                  <sel dtype_id="14">
+                    <varref name="ctrl" dtype_id="5"/>
+                    <const name="32&apos;h1" dtype_id="6"/>
+                    <const name="32&apos;h4" dtype_id="6"/>
+                  </sel>
+                </assign>
+                <case>
+                  <varref name="arr_sel" dtype_id="4"/>
+                  <caseitem>
+                    <const name="3&apos;h0" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h1" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h8" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h2" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h10" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h3" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h3" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h4" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h13" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h5" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h8" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h13" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h6" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h0" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h10" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h13" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h7" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="4">
+                        <const name="3&apos;h1" dtype_id="4"/>
+                        <sel dtype_id="4">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h13" dtype_id="6"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem/>
+                </case>
+              </begin>
+            </caseitem>
+            <caseitem>
+              <const name="2&apos;h0" dtype_id="8"/>
+              <begin>
+                <case>
+                  <varref name="arr_sel" dtype_id="4"/>
+                  <caseitem>
+                    <const name="3&apos;h1" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h2" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h9" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="14">
+                        <varref name="__VdfgExtracted_hc0cec38a__0" dtype_id="14"/>
+                        <sel dtype_id="14">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                          <const name="32&apos;h4" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h2" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h1" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h14" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;hd" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h9" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="14">
+                        <varref name="__VdfgExtracted_hc0cec38a__0" dtype_id="14"/>
+                        <sel dtype_id="14">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                          <const name="32&apos;h4" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h3" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h11" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h4" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="14">
+                        <varref name="__VdfgExtracted_hc0cec38a__0" dtype_id="14"/>
+                        <sel dtype_id="14">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                          <const name="32&apos;h4" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;he" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="4">
+                        <const name="3&apos;h7" dtype_id="4"/>
+                        <sel dtype_id="4">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;ha" dtype_id="6"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="8">
+                        <const name="2&apos;h1" dtype_id="8"/>
+                        <sel dtype_id="8">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h5" dtype_id="6"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h5" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="4">
+                        <sel dtype_id="4">
+                          <varref name="instr" dtype_id="3"/>
+                          <const name="3&apos;h0" dtype_id="7"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                        <sel dtype_id="4">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;ha" dtype_id="6"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;he" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="11">
+                        <const name="5&apos;h1f" dtype_id="11"/>
+                        <sel dtype_id="11">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h2" dtype_id="6"/>
+                          <const name="32&apos;h5" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h6" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h7" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="4">
+                        <const name="3&apos;h0" dtype_id="4"/>
+                        <sel dtype_id="4">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;ha" dtype_id="6"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;he" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h7" dtype_id="4"/>
+                    <begin>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;h7" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="4">
+                        <const name="3&apos;h1" dtype_id="4"/>
+                        <sel dtype_id="4">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;ha" dtype_id="6"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                      <assign dtype_id="2">
+                        <const name="1&apos;h1" dtype_id="2"/>
+                        <sel dtype_id="2">
+                          <varref name="ctrl" dtype_id="5"/>
+                          <const name="32&apos;he" dtype_id="6"/>
+                          <const name="32&apos;h1" dtype_id="6"/>
+                        </sel>
+                      </assign>
+                    </begin>
+                  </caseitem>
+                  <caseitem>
+                    <const name="3&apos;h0" dtype_id="4"/>
+                    <begin>
+                      <case>
+                        <sel dtype_id="4">
+                          <varref name="instr" dtype_id="3"/>
+                          <const name="3&apos;h0" dtype_id="7"/>
+                          <const name="32&apos;h3" dtype_id="6"/>
+                        </sel>
+                        <caseitem>
+                          <const name="3&apos;h0" dtype_id="4"/>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h1" dtype_id="4"/>
+                          <assign dtype_id="2">
+                            <const name="1&apos;h0" dtype_id="2"/>
+                            <sel dtype_id="2">
+                              <varref name="ctrl" dtype_id="5"/>
+                              <const name="32&apos;h12" dtype_id="6"/>
+                              <const name="32&apos;h1" dtype_id="6"/>
+                            </sel>
+                          </assign>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h2" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h0" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h6" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h16" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h3" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h0" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h6" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h16" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h4" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h6" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h16" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h5" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h6" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h16" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h6" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h11" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h17" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem>
+                          <const name="3&apos;h7" dtype_id="4"/>
+                          <begin>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;h11" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                            <assign dtype_id="2">
+                              <const name="1&apos;h1" dtype_id="2"/>
+                              <sel dtype_id="2">
+                                <varref name="ctrl" dtype_id="5"/>
+                                <const name="32&apos;hf" dtype_id="6"/>
+                                <const name="32&apos;h1" dtype_id="6"/>
+                              </sel>
+                            </assign>
+                          </begin>
+                        </caseitem>
+                        <caseitem/>
+                      </case>
+                    </begin>
+                  </caseitem>
+                  <caseitem/>
+                </case>
+              </begin>
+            </caseitem>
+          </case>
+        </begin>
+      </always>
+      <var name="__VdfgExtracted_hc0cec38a__0" dtype_id="14" vartype="logic" origName="__VdfgExtracted_hc0cec38a__0"/>
+      <contassign dtype_id="8">
+        <sel dtype_id="8">
+          <varref name="instr" dtype_id="3"/>
+          <const name="32&apos;h6" dtype_id="6"/>
+          <const name="32&apos;h2" dtype_id="6"/>
+        </sel>
+        <varref name="instr_main_sel" dtype_id="8"/>
+      </contassign>
+      <contassign dtype_id="4">
+        <sel dtype_id="4">
+          <varref name="instr" dtype_id="3"/>
+          <const name="32&apos;h0" dtype_id="6"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+        </sel>
+        <varref name="source_sel" dtype_id="4"/>
+      </contassign>
+      <contassign dtype_id="14">
+        <concat dtype_id="14">
+          <varref name="source_sel" dtype_id="4"/>
+          <const name="1&apos;h1" dtype_id="2"/>
+        </concat>
+        <varref name="__VdfgExtracted_hc0cec38a__0" dtype_id="14"/>
+      </contassign>
+      <contassign dtype_id="4">
+        <sel dtype_id="4">
+          <varref name="instr" dtype_id="3"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+          <const name="32&apos;h3" dtype_id="6"/>
+        </sel>
+        <varref name="arr_sel" dtype_id="4"/>
+      </contassign>
+    </module>
+    <module name="reg_cell__W10" origName="reg_cell">
+      <var name="W" dtype_id="15" vartype="int" origName="W" param="true">
+        <const name="32&apos;sh10" dtype_id="16"/>
+      </var>
+      <var name="RESET_VALUE" dtype_id="1" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="16&apos;h0" dtype_id="1"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="oe" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="oe"/>
+      <var name="d" dtype_id="1" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="1" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="reg_q" dtype_id="1" vartype="logic" origName="reg_q"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <if>
+            <varref name="rst_n" dtype_id="2"/>
+            <begin>
+              <if>
+                <varref name="we" dtype_id="2"/>
+                <begin>
+                  <assigndly dtype_id="1">
+                    <varref name="d" dtype_id="1"/>
+                    <varref name="reg_q" dtype_id="1"/>
+                  </assigndly>
+                </begin>
+              </if>
+            </begin>
+            <begin>
+              <assigndly dtype_id="1">
+                <const name="16&apos;h0" dtype_id="1"/>
+                <varref name="reg_q" dtype_id="1"/>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="1">
+        <cond dtype_id="1">
+          <varref name="oe" dtype_id="2"/>
+          <varref name="reg_q" dtype_id="1"/>
+          <const name="16&apos;h0" dtype_id="1"/>
+        </cond>
+        <varref name="out" dtype_id="1"/>
+      </contassign>
+    </module>
+    <module name="reg_cell__Rz1" origName="reg_cell">
+      <var name="W" dtype_id="15" vartype="int" origName="W" param="true">
+        <const name="32&apos;sh8" dtype_id="16"/>
+      </var>
+      <var name="RESET_VALUE" dtype_id="3" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="8&apos;h0" dtype_id="3"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="oe" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="oe"/>
+      <var name="d" dtype_id="3" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="3" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="reg_q" dtype_id="3" vartype="logic" origName="reg_q"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <if>
+            <varref name="rst_n" dtype_id="2"/>
+            <begin>
+              <if>
+                <varref name="we" dtype_id="2"/>
+                <begin>
+                  <assigndly dtype_id="3">
+                    <varref name="d" dtype_id="3"/>
+                    <varref name="reg_q" dtype_id="3"/>
+                  </assigndly>
+                </begin>
+              </if>
+            </begin>
+            <begin>
+              <assigndly dtype_id="3">
+                <const name="8&apos;h0" dtype_id="3"/>
+                <varref name="reg_q" dtype_id="3"/>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="3">
+        <cond dtype_id="3">
+          <varref name="oe" dtype_id="2"/>
+          <varref name="reg_q" dtype_id="3"/>
+          <const name="8&apos;h0" dtype_id="3"/>
+        </cond>
+        <varref name="out" dtype_id="3"/>
+      </contassign>
+    </module>
+    <module name="reg_cell__W10_Rz2" origName="reg_cell">
+      <var name="W" dtype_id="15" vartype="int" origName="W" param="true">
+        <const name="32&apos;sh10" dtype_id="16"/>
+      </var>
+      <var name="RESET_VALUE" dtype_id="1" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="16&apos;h0" dtype_id="1"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="oe" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="oe"/>
+      <var name="d" dtype_id="1" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="1" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="reg_q" dtype_id="1" vartype="logic" origName="reg_q"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <if>
+            <varref name="rst_n" dtype_id="2"/>
+            <begin>
+              <if>
+                <varref name="we" dtype_id="2"/>
+                <begin>
+                  <assigndly dtype_id="1">
+                    <varref name="d" dtype_id="1"/>
+                    <varref name="reg_q" dtype_id="1"/>
+                  </assigndly>
+                </begin>
+              </if>
+            </begin>
+            <begin>
+              <assigndly dtype_id="1">
+                <const name="16&apos;h0" dtype_id="1"/>
+                <varref name="reg_q" dtype_id="1"/>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="1">
+        <cond dtype_id="1">
+          <varref name="oe" dtype_id="2"/>
+          <varref name="reg_q" dtype_id="1"/>
+          <const name="16&apos;h0" dtype_id="1"/>
+        </cond>
+        <varref name="out" dtype_id="1"/>
+      </contassign>
+    </module>
+    <module name="reg_cell__W4" origName="reg_cell">
+      <var name="W" dtype_id="15" vartype="int" origName="W" param="true">
+        <const name="32&apos;sh4" dtype_id="16"/>
+      </var>
+      <var name="RESET_VALUE" dtype_id="14" vartype="logic" origName="RESET_VALUE" param="true">
+        <const name="4&apos;h0" dtype_id="14"/>
+      </var>
+      <var name="clk" dtype_id="2" dir="input" pinIndex="1" vartype="logic" origName="clk"/>
+      <var name="rst_n" dtype_id="2" dir="input" pinIndex="2" vartype="logic" origName="rst_n"/>
+      <var name="we" dtype_id="2" dir="input" pinIndex="3" vartype="logic" origName="we"/>
+      <var name="oe" dtype_id="2" dir="input" pinIndex="4" vartype="logic" origName="oe"/>
+      <var name="d" dtype_id="14" dir="input" pinIndex="5" vartype="logic" origName="d"/>
+      <var name="out" dtype_id="14" dir="output" pinIndex="6" vartype="logic" origName="out"/>
+      <var name="reg_q" dtype_id="14" vartype="logic" origName="reg_q"/>
+      <always>
+        <sentree>
+          <senitem edgeType="POS">
+            <varref name="clk" dtype_id="2"/>
+          </senitem>
+          <senitem edgeType="NEG">
+            <varref name="rst_n" dtype_id="2"/>
+          </senitem>
+        </sentree>
+        <begin>
+          <if>
+            <varref name="rst_n" dtype_id="2"/>
+            <begin>
+              <if>
+                <varref name="we" dtype_id="2"/>
+                <begin>
+                  <assigndly dtype_id="14">
+                    <varref name="d" dtype_id="14"/>
+                    <varref name="reg_q" dtype_id="14"/>
+                  </assigndly>
+                </begin>
+              </if>
+            </begin>
+            <begin>
+              <assigndly dtype_id="14">
+                <const name="4&apos;h0" dtype_id="14"/>
+                <varref name="reg_q" dtype_id="14"/>
+              </assigndly>
+            </begin>
+          </if>
+        </begin>
+      </always>
+      <contassign dtype_id="14">
+        <cond dtype_id="14">
+          <varref name="oe" dtype_id="2"/>
+          <varref name="reg_q" dtype_id="14"/>
+          <const name="4&apos;h0" dtype_id="14"/>
+        </cond>
+        <varref name="out" dtype_id="14"/>
+      </contassign>
+    </module>
+    <typetable>
+      <voiddtype id="18"/>
+      <basicdtype id="6" name="logic" left="31" right="0"/>
+      <basicdtype id="1" name="logic" left="15" right="0"/>
+      <basicdtype id="11" name="logic" left="4" right="0"/>
+      <basicdtype id="16" name="logic" left="31" right="0" signed="true"/>
+      <basicdtype id="14" name="logic" left="3" right="0"/>
+      <basicdtype id="15" name="int" left="31" right="0" signed="true"/>
+      <basicdtype id="19" name="logic"/>
+      <basicdtype id="20" name="logic"/>
+      <basicdtype id="8" name="logic" left="1" right="0"/>
+      <basicdtype id="21" name="logic"/>
+      <basicdtype id="22" name="logic"/>
+      <basicdtype id="23" name="logic"/>
+      <basicdtype id="24" name="logic"/>
+      <basicdtype id="25" name="logic"/>
+      <basicdtype id="26" name="logic"/>
+      <basicdtype id="27" name="logic"/>
+      <basicdtype id="28" name="logic" left="2" right="0"/>
+      <basicdtype id="29" name="logic"/>
+      <basicdtype id="30" name="logic"/>
+      <basicdtype id="31" name="logic"/>
+      <basicdtype id="32" name="logic"/>
+      <basicdtype id="33" name="logic"/>
+      <basicdtype id="34" name="logic" left="2" right="0"/>
+      <basicdtype id="35" name="logic"/>
+      <basicdtype id="36" name="logic"/>
+      <refdtype id="37" name="ctrl_t" sub_dtype_id="5"/>
+      <basicdtype id="7" name="logic" left="2" right="0" signed="true"/>
+      <basicdtype id="17" name="logic" left="23" right="0"/>
+      <structdtype id="5" name="control_pkg::ctrl_t">
+        <memberdtype id="38" name="jgt" sub_dtype_id="19"/>
+        <memberdtype id="39" name="inc_mar" sub_dtype_id="20"/>
+        <memberdtype id="40" name="ops" sub_dtype_id="8"/>
+        <memberdtype id="41" name="sn" sub_dtype_id="21"/>
+        <memberdtype id="42" name="ce" sub_dtype_id="22"/>
+        <memberdtype id="43" name="jmp" sub_dtype_id="23"/>
+        <memberdtype id="44" name="sc" sub_dtype_id="24"/>
+        <memberdtype id="45" name="set_lr" sub_dtype_id="25"/>
+        <memberdtype id="46" name="we" sub_dtype_id="26"/>
+        <memberdtype id="47" name="accw" sub_dtype_id="27"/>
+        <memberdtype id="48" name="dsel" sub_dtype_id="28"/>
+        <memberdtype id="49" name="sf" sub_dtype_id="29"/>
+        <memberdtype id="50" name="im3_low_en" sub_dtype_id="30"/>
+        <memberdtype id="51" name="im3_high_en" sub_dtype_id="31"/>
+        <memberdtype id="52" name="inc_dec_sel" sub_dtype_id="32"/>
+        <memberdtype id="53" name="sp_sel" sub_dtype_id="33"/>
+        <memberdtype id="54" name="ssel" sub_dtype_id="34"/>
+        <memberdtype id="55" name="oe" sub_dtype_id="35"/>
+        <memberdtype id="56" name="im5_en" sub_dtype_id="36"/>
+      </structdtype>
+      <refdtype id="57" name="ctrl_t" sub_dtype_id="5"/>
+      <basicdtype id="13" name="logic" left="3" right="0" signed="true"/>
+      <basicdtype id="12" name="logic" left="8" right="0"/>
+      <basicdtype id="2" name="logic"/>
+      <basicdtype id="3" name="logic" left="7" right="0"/>
+      <basicdtype id="4" name="logic" left="2" right="0"/>
+      <refdtype id="58" name="ctrl_t" sub_dtype_id="5"/>
+      <basicdtype id="9" name="bit"/>
+      <basicdtype id="10" name="bit" left="2" right="0"/>
+    </typetable>
+  </netlist>
+</verilator_xml>

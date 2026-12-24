@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Diagnostics;
 using System.Text;
 using Bistable.Core.Projects;
@@ -46,15 +48,13 @@ public sealed class VerilatorTool
 
         Directory.CreateDirectory(Path.GetDirectoryName(outputXmlPath) ?? projectDirectory);
 
-        List<string> arguments =
-        [
-            "--xml-only",
-            "-Wno-DEPRECATED",
-            "--xml-output",
-            outputXmlPath,
-            "--top-module",
-            configuration.TopModule
-        ];
+        bool useJson = UsesJsonOutput(await GetVersionAsync(cancellationToken));
+        string jsonPath = Path.ChangeExtension(outputXmlPath, ".tree.json");
+        string jsonMetaPath = Path.ChangeExtension(outputXmlPath, ".meta.json");
+        List<string> arguments = useJson
+            ? ["--json-only", "--json-only-output", jsonPath, "--json-only-meta-output", jsonMetaPath]
+            : ["--xml-only", "-Wno-DEPRECATED", "--xml-output", outputXmlPath];
+        arguments.AddRange(["--top-module", configuration.TopModule]);
 
         foreach (string includeDir in configuration.IncludeDirs)
         {
@@ -93,6 +93,33 @@ public sealed class VerilatorTool
                 throw new VerilatorInvocationException("XML generation", result.ExitCode, result.StandardError);
             }
         }
+
+        if (useJson)
+        {
+            try
+            {
+                VerilatorJsonToXmlConverter.Convert(jsonPath).Save(outputXmlPath);
+            }
+            finally
+            {
+                File.Delete(jsonPath);
+                File.Delete(jsonMetaPath);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Verilator 5.046 removed <c>--xml-only</c>. JSON output exists since 5.022 but omitted
+    /// signedness and some ports until 5.044, so older releases keep using XML.
+    /// </summary>
+    public static bool UsesJsonOutput(string versionText)
+    {
+        ArgumentNullException.ThrowIfNull(versionText);
+        Match match = Regex.Match(versionText, @"Verilator\s+(\d+)\.(\d+)", RegexOptions.CultureInvariant);
+        return match.Success
+            && new Version(
+                int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture),
+                int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture)) >= new Version(5, 44);
     }
 
     public async Task RunAsync(
