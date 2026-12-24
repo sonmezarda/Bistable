@@ -94,7 +94,7 @@ public static class ProbeTableEnumerator
         // the only correct way to spell the C++ field — splitting Name on "."
         // would point at a member that doesn't exist.
         string fieldName = signal.OrigName is { Length: > 0 } orig
-            ? pathPrefix.Replace(".", "__DOT__", StringComparison.Ordinal) + "__DOT__" + orig
+            ? MangleFieldName(pathPrefix) + "__DOT__" + orig
             : MangleFieldName(path);
 
         if (signal.ArrayDims.Count == 0)
@@ -129,7 +129,10 @@ public static class ProbeTableEnumerator
     /// The C++ probe table addresses fields as <c>model-&gt;rootp-&gt;{FieldName}</c>.
     /// </summary>
     public static string MangleFieldName(string hierarchyPath)
-        => hierarchyPath.Replace(".", "__DOT__", StringComparison.Ordinal);
+        => hierarchyPath
+            .Replace(".", "__DOT__", StringComparison.Ordinal)
+            .Replace("[", "__BRA__", StringComparison.Ordinal)
+            .Replace("]", "__KET__", StringComparison.Ordinal);
 
     /// <summary>
     /// Returns true for Verilator-generated internal helper signals (the same

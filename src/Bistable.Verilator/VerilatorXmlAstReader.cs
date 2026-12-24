@@ -43,6 +43,8 @@ public sealed class VerilatorXmlAstReader
         List<XElement> moduleElements = doc.Descendants("module").ToList();
         if (moduleElements.Count == 0)
             throw new InvalidDataException("Verilator XML <netlist> contains zero <module> elements.");
+        foreach (XElement module in moduleElements)
+            GenerateScopeFlattener.Flatten(module);
 
         Dictionary<string, DType> dtypes = BuildDTypeMap(doc);
         // P2-11: resolve packed-struct definitions from <typetable>. Keyed by Verilator
@@ -489,27 +491,19 @@ public sealed class VerilatorXmlAstReader
             if (itemChildren.Count == 0)
                 continue;
 
-            // A <caseitem> whose only child is an expression is an empty labelled
-            // arm (`3'h7: ;`), not a default body. Verilator emits this in control
-            // ROM tables. Treat it as an explicit no-op arm so it does not become
-            // an unknown `<const>` statement diagnostic.
-            if (itemChildren.Count == 1)
+            // Children are zero or more labels followed by an optional body. No labels means
+            // the default arm; no body (`3'h7: ;`) means an explicit no-op arm. A shared
+            // body (`A, B: ...`) becomes one arm per label.
+            XElement? bodyElement = IsStatementElement(itemChildren[^1]) ? itemChildren[^1] : null;
+            StatementAst body = bodyElement is not null ? ParseStatement(bodyElement) : new BeginAst([]);
+            int labelCount = bodyElement is not null ? itemChildren.Count - 1 : itemChildren.Count;
+            if (labelCount == 0)
             {
-                XElement onlyChild = itemChildren[0];
-                if (IsStatementElement(onlyChild))
-                {
-                    defaultArm = ParseStatement(onlyChild);
-                }
-                else
-                {
-                    arms.Add(new CaseArm(ParseExpression(onlyChild), new BeginAst([])));
-                }
+                defaultArm = body;
             }
-            else
+            foreach (XElement label in itemChildren.Take(labelCount))
             {
-                ExpressionAst label = ParseExpression(itemChildren[0]);
-                StatementAst body = ParseStatement(itemChildren[^1]);
-                arms.Add(new CaseArm(label, body));
+                arms.Add(new CaseArm(ParseExpression(label), body));
             }
         }
 
@@ -517,7 +511,8 @@ public sealed class VerilatorXmlAstReader
     }
 
     private static bool IsStatementElement(XElement element) =>
-        element.Name.LocalName is "begin" or "if" or "case" or "casestmt" or "assign" or "assigndly";
+        element.Name.LocalName is "begin" or "if" or "case" or "casestmt" or "assign" or "assigndly"
+            or "while" or "loop" or "display" or "stop" or "finish" or "stmtexpr" or "comment";
 
     private AssignAst ParseAssignStatement(XElement e, bool isNonBlocking)
     {
@@ -602,14 +597,14 @@ public sealed class VerilatorXmlAstReader
             "concat"    => new ConcatExpr(e.Elements().Select(c => ParseExpression(c, d)).ToList()),
             "replicate" => ParseReplicate(e, d),
             "extend"    => ParseExtend(e, d, signed: false),
-            "extendS"   => ParseExtend(e, d, signed: true),
+            "extends"   => ParseExtend(e, d, signed: true),
             "cond"      => ParseCond(e, d),
             // binary operators
             "add"    => Binary(BinaryOp.Add, e, d),
             "sub"    => Binary(BinaryOp.Sub, e, d),
-            "mul"    => Binary(BinaryOp.Mul, e, d),
-            "div"    => Binary(BinaryOp.Div, e, d),
-            "moddiv" => Binary(BinaryOp.Mod, e, d),
+            "mul" or "muls"       => Binary(BinaryOp.Mul, e, d),
+            "div" or "divs"       => Binary(BinaryOp.Div, e, d),
+            "moddiv" or "moddivs" => Binary(BinaryOp.Mod, e, d),
             "and"    => Binary(BinaryOp.And, e, d),
             "or"     => Binary(BinaryOp.Or, e, d),
             "xor"    => Binary(BinaryOp.Xor, e, d),
@@ -617,10 +612,11 @@ public sealed class VerilatorXmlAstReader
             "logor"  => Binary(BinaryOp.LogicOr, e, d),
             "eq"     => Binary(BinaryOp.Equal, e, d),
             "neq"    => Binary(BinaryOp.NotEqual, e, d),
-            "lt"     => Binary(BinaryOp.LessThan, e, d),
-            "gt"     => Binary(BinaryOp.GreaterThan, e, d),
-            "lte"    => Binary(BinaryOp.LessOrEqual, e, d),
-            "gte"    => Binary(BinaryOp.GreaterOrEqual, e, d),
+            // The trailing "s" marks signed variants; signedness stays on the operands' declarations.
+            "lt" or "lts"   => Binary(BinaryOp.LessThan, e, d),
+            "gt" or "gts"   => Binary(BinaryOp.GreaterThan, e, d),
+            "lte" or "ltes" => Binary(BinaryOp.LessOrEqual, e, d),
+            "gte" or "gtes" => Binary(BinaryOp.GreaterOrEqual, e, d),
             "shiftl"  => Binary(BinaryOp.ShiftLeft, e, d),
             "shiftr"  => Binary(BinaryOp.ShiftRight, e, d),
             "shiftrs" => Binary(BinaryOp.ShiftRightArithmetic, e, d),
@@ -646,7 +642,7 @@ public sealed class VerilatorXmlAstReader
             return new ConstExpr(BigInteger.TryParse(raw, out BigInteger plain) ? plain : BigInteger.Zero, 32, false);
 
         int width = ParseInt(raw[..apostrophe], 1);
-        string rest = raw[(apostrophe + 1)..];
+        string rest = WithoutSignMarker(raw[(apostrophe + 1)..]);
         if (rest.Length < 2)
             return new ConstExpr(BigInteger.Zero, width, false);
 
@@ -692,8 +688,9 @@ public sealed class VerilatorXmlAstReader
     private ExpressionAst ParseReplicate(XElement e, int depth)
     {
         List<XElement> children = e.Elements().ToList();
-        int count = children.Count > 0 ? (int)ParseConst(children[0]).Value : 1;
-        ExpressionAst pattern = children.Count > 1 ? ParseExpression(children[1], depth) : FallbackExpression(e);
+        // Verilator lists the replicated source first and the count second.
+        ExpressionAst pattern = children.Count > 0 ? ParseExpression(children[0], depth) : FallbackExpression(e);
+        int count = children.Count > 1 ? (int)ParseConst(children[1]).Value : 1;
         return new ReplicateExpr(count, pattern);
     }
 
@@ -826,7 +823,7 @@ public sealed class VerilatorXmlAstReader
         if (string.IsNullOrWhiteSpace(raw)) return 0;
         int apos = raw.IndexOf('\'', StringComparison.Ordinal);
         if (apos < 0) return ParseInt(raw, 0);
-        string rest = raw[(apos + 1)..];
+        string rest = WithoutSignMarker(raw[(apos + 1)..]);
         if (rest.Length < 2) return 0;
         return char.ToLowerInvariant(rest[0]) switch
         {
@@ -836,6 +833,10 @@ public sealed class VerilatorXmlAstReader
             _ => 0
         };
     }
+
+    /// <summary>Drops the signed marker of literals such as <c>32'sh4</c>.</summary>
+    private static string WithoutSignMarker(string literal) =>
+        literal.StartsWith("s", StringComparison.OrdinalIgnoreCase) ? literal[1..] : literal;
 
     private static BigInteger ParseBinaryBigInt(string s)
     {

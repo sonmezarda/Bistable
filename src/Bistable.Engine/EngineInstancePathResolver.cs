@@ -27,17 +27,17 @@ public static class EngineInstancePathResolver
 
         ModuleAst top = ast.TopModule
             ?? throw new InvalidInstancePathException("Elaborated design has no top module.");
-        string[] segments = instancePath.Split('.');
-        if (!SegmentMatchesModule(segments[0], top))
+        string[] parts = instancePath.Split('.', 2);
+        if (!SegmentMatchesModule(parts[0], top))
         {
             throw new InvalidInstancePathException(
                 $"Instance path '{instancePath}' must start at the top module '{top.SourceName}'.");
         }
 
         ModuleAst current = top;
-        for (int index = 1; index < segments.Length; index++)
+        IReadOnlyList<string> segments = parts.Length > 1 ? SplitInstanceNames(ast, top, parts[1]) : [];
+        foreach (string segment in segments)
         {
-            string segment = segments[index];
             InstanceDecl? instance = current.Instances
                 .FirstOrDefault(candidate => string.Equals(candidate.InstanceName, segment, StringComparison.Ordinal));
             if (instance is null)
@@ -52,6 +52,30 @@ public static class EngineInstancePathResolver
                     + $"which is not part of the elaborated design (while resolving '{instancePath}').");
         }
         return current;
+    }
+
+    /// <summary>
+    /// Splits a path relative to <paramref name="start"/> into instance names. Instances inside
+    /// generate blocks have dots in their names (<c>gen[0].u_core</c>), so names are matched
+    /// against the design; text that matches nothing is split at the next dot.
+    /// </summary>
+    internal static IReadOnlyList<string> SplitInstanceNames(DesignAst ast, ModuleAst start, string relativePath)
+    {
+        List<string> names = [];
+        ModuleAst? module = start;
+        string? rest = relativePath;
+        while (rest is not null)
+        {
+            InstanceDecl? instance = module?.Instances
+                .Where(candidate => rest == candidate.InstanceName
+                    || rest.StartsWith(candidate.InstanceName + ".", StringComparison.Ordinal))
+                .MaxBy(static candidate => candidate.InstanceName.Length);
+            string name = instance?.InstanceName ?? rest.Split('.', 2)[0];
+            names.Add(name);
+            module = instance is null ? null : FindModule(ast, instance.ModuleName);
+            rest = rest.Length > name.Length ? rest[(name.Length + 1)..] : null;
+        }
+        return names;
     }
 
     private static bool SegmentMatchesModule(string segment, ModuleAst module) =>

@@ -25,7 +25,7 @@ public sealed class EngineSchematicComposer
         IReadOnlyCollection<string> expandPaths)
     {
         ModuleAst module = EngineInstancePathResolver.Resolve(ast, instancePath);
-        ExpansionNode tree = ExpansionNode.Build(expandPaths);
+        ExpansionNode tree = ExpansionNode.Build(ast, module, expandPaths);
         List<EngineSchematicNode> nodes = ComposeNodes(ast, module, tree, instancePath);
         return EngineSchematicProjectionService.FinishGraph(module.SourceName, nodes);
     }
@@ -142,7 +142,10 @@ public sealed class EngineSchematicComposer
     {
         public Dictionary<string, ExpansionNode> Children { get; } = new(StringComparer.Ordinal);
 
-        public static ExpansionNode Build(IReadOnlyCollection<string> expandPaths)
+        public static ExpansionNode Build(
+            DesignAst ast,
+            ModuleAst module,
+            IReadOnlyCollection<string> expandPaths)
         {
             ExpansionNode root = new();
             foreach (string path in expandPaths)
@@ -152,7 +155,7 @@ public sealed class EngineSchematicComposer
                     throw new InvalidInstancePathException("Expansion paths must not be empty.");
                 }
                 ExpansionNode current = root;
-                foreach (string segment in path.Split('.'))
+                foreach (string segment in EngineInstancePathResolver.SplitInstanceNames(ast, module, path))
                 {
                     if (string.IsNullOrWhiteSpace(segment))
                     {
